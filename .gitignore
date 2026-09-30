@@ -20,3 +20,4 @@ google-services.json
 .superpowers/
 .agents/*
 !.agents/settings.json
+release-artifacts/
