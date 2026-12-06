@@ -130,6 +130,14 @@ class MarkdownEditText @JvmOverloads constructor(
     }
 
     private fun openLink(url: String) {
+        // [Clock](intent://#Intent;...;package=com.android.deskclock;end) launches apps from the note.
+        if (url.startsWith("intent:")) {
+            try {
+                context.startActivity(Intent.parseUri(url, Intent.URI_INTENT_SCHEME).apply { selector = null; addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) })
+            } catch (_: Exception) {
+            }
+            return
+        }
         val uri = Uri.parse(url).let { if (it.scheme == null) Uri.parse("https://$url") else it }
         try {
             context.startActivity(
