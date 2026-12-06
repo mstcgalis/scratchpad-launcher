@@ -133,7 +133,11 @@ class MarkdownEditText @JvmOverloads constructor(
         // [Clock](intent://#Intent;...;package=com.android.deskclock;end) launches apps from the note.
         if (url.startsWith("intent:")) {
             try {
-                context.startActivity(Intent.parseUri(url, Intent.URI_INTENT_SCHEME).apply { selector = null; addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) })
+                // Pasted text can carry a crafted link: never reach our own (unexported) activities, and drop
+                // any flags (URI permission grants etc.) the URI asked for.
+                val intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME).apply { selector = null; flags = Intent.FLAG_ACTIVITY_NEW_TASK }
+                val target = intent.resolveActivity(context.packageManager)?.packageName ?: return
+                if (target != context.packageName) context.startActivity(intent)
             } catch (_: Exception) {
             }
             return
