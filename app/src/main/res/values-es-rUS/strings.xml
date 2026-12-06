@@ -39,6 +39,7 @@
     <string name="okay">Bueno</string>
     <string name="cool">¡Fresco!</string>
     <string name="auto_show_keyboard">Mostrar teclado automáticamente</string>
+    <string name="auto_launch_single">Abrir resultado único de búsqueda</string>
     <string name="hide">Ocultar</string>
     <string name="status_bar">Mostrar barra de estado</string>
     <string name="rename">Renombrar</string>

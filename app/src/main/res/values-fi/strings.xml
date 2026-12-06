@@ -89,6 +89,7 @@
     <string name="okay">Selvä</string>
     <string name="cool">Siistiä!</string>
     <string name="auto_show_keyboard">Näytä näppäimistö automaattisesti</string>
+    <string name="auto_launch_single">Avaa ainoa hakutulos</string>
     <string name="hide">Piilota</string>
     <string name="status_bar">Tilapalkki ylhäällä</string>
     <string name="rename">Nimeä uudelleen</string>

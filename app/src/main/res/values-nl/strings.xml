@@ -38,6 +38,7 @@
     <string name="okay">Oke</string>
     <string name="cool">Cool!</string>
     <string name="auto_show_keyboard">Auto tonen toetsenbord</string>
+    <string name="auto_launch_single">Enig zoekresultaat openen</string>
     <string name="hide">Verbergen</string>
     <string name="status_bar">Statusbalk bovenaan</string>
     <string name="rename">Hernoemen</string>

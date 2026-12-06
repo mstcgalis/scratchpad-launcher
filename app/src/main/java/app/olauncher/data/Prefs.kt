@@ -322,6 +322,10 @@ class Prefs(context: Context) {
         set(value) = prefs.edit { putBoolean("DATE_TIME_TOP", value) }
 
     /** Row of the emoji that start app names, above the drawer list. */
+    var autoLaunchSingleResult: Boolean
+        get() = prefs.getBoolean("AUTO_LAUNCH_SINGLE_RESULT", true)
+        set(value) = prefs.edit { putBoolean("AUTO_LAUNCH_SINGLE_RESULT", value) }
+
     var drawerCategories: Boolean
         get() = prefs.getBoolean("DRAWER_CATEGORIES", false)
         set(value) = prefs.edit { putBoolean("DRAWER_CATEGORIES", value) }

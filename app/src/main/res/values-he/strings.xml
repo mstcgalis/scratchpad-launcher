@@ -37,6 +37,7 @@
     <string name="okay">אישור</string>
     <string name="cool">מגניב!</string>
     <string name="auto_show_keyboard">הצגת המקלדת באופן אוטומטי</string>
+    <string name="auto_launch_single">פתיחת תוצאת חיפוש יחידה</string>
     <string name="hide">הסתרה</string>
     <string name="status_bar">הצגת שורת המצב</string>
     <string name="rename">שינוי שם</string>

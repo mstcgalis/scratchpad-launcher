@@ -89,6 +89,7 @@
     <string name="okay">Εντάξει</string>
     <string name="cool">Ωραία!</string>
     <string name="auto_show_keyboard">Αυτόματη εμφάνιση πληκτρολογίου</string>
+    <string name="auto_launch_single">Άνοιγμα μοναδικού αποτελέσματος</string>
     <string name="hide">Απόκρυψη</string>
     <string name="status_bar">Γραμμή κατάστασης επάνω</string>
     <string name="rename">Μετονομασία</string>

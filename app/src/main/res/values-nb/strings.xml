@@ -89,6 +89,7 @@
     <string name="okay">Ok</string>
     <string name="cool">Kult!</string>
     <string name="auto_show_keyboard">Vis tastatur automatisk</string>
+    <string name="auto_launch_single">Åpne eneste søkeresultat</string>
     <string name="hide">Skjul</string>
     <string name="status_bar">Statuslinje øverst</string>
     <string name="rename">Endre navn</string>
