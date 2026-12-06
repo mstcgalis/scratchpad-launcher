@@ -218,6 +218,19 @@
                         style="@style/SettingsTitle"
                         android:layout_width="0dp"
                         android:layout_weight="1"
+                        android:text="@string/auto_launch_single" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/autoLaunchSingle"
+                        style="@style/SettingsSwitch" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/SettingsSwitchRow">
+
+                    <TextView
+                        style="@style/SettingsTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
                         android:text="@string/notification_bar" />
 
                     <androidx.appcompat.widget.SwitchCompat

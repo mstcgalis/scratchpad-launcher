@@ -180,6 +180,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             // Home button for recents feature disabled
             // R.id.homeButtonRecents -> toggleHomeButtonRecents()
             R.id.autoShowKeyboard -> toggleKeyboardText()
+            R.id.autoLaunchSingle -> { prefs.autoLaunchSingleResult = !prefs.autoLaunchSingleResult; populateKeyboardText() }
             R.id.scratchpadFont -> pick(R.string.scratchpad_font, SCRATCHPAD_FONTS.map { getString(it.value) to it.key }, prefs.scratchpadFont) {
                 prefs.scratchpadFont = it
                 populateScratchpadOptions()
@@ -335,7 +336,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.setLauncher.setOnClickListener(this)
         // Rows are tapped as a whole; the value view inside keeps the id onClick dispatches on.
         listOf(
-            binding.autoShowKeyboard, binding.scratchpadFont, binding.scratchpadAccent, binding.formatToolbarToggle,
+            binding.autoShowKeyboard, binding.autoLaunchSingle, binding.scratchpadFont, binding.scratchpadAccent, binding.formatToolbarToggle,
             binding.toggleLock, binding.screenTimeOnOff, binding.alignment, binding.statusBar,
             binding.dateTime, binding.swipeLeftApp, binding.swipeRightApp, binding.swipeDownAction, binding.appThemeText,
             binding.textSizeValue, binding.scratchpadSizeValue, binding.scratchpadLineSpacing, binding.textColour, binding.appIcons, binding.homeWidget,
@@ -650,6 +651,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateKeyboardText() {
         binding.autoShowKeyboard.isChecked = prefs.autoShowKeyboard
+        binding.autoLaunchSingle.isChecked = prefs.autoLaunchSingleResult
     }
 
     private fun populateAlignment() {

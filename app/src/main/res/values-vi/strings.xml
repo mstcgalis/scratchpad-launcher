@@ -89,6 +89,7 @@
     <string name="okay">Đồng ý</string>
     <string name="cool">Tuyệt!</string>
     <string name="auto_show_keyboard">Tự động hiện bàn phím</string>
+    <string name="auto_launch_single">Mở kết quả tìm kiếm duy nhất</string>
     <string name="hide">Ẩn</string>
     <string name="status_bar">Thanh trạng thái ở trên</string>
     <string name="rename">Đổi tên</string>

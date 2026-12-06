@@ -89,6 +89,7 @@
     <string name="okay">Dobře</string>
     <string name="cool">Skvělé!</string>
     <string name="auto_show_keyboard">Automaticky zobrazit klávesnici</string>
+    <string name="auto_launch_single">Otevřít jediný výsledek hledání</string>
     <string name="hide">Skrýt</string>
     <string name="status_bar">Stavový řádek nahoře</string>
     <string name="rename">Přejmenovat</string>

@@ -39,6 +39,7 @@
     <string name="okay">Хорошо</string>
     <string name="cool">Круто!</string>
     <string name="auto_show_keyboard">Автопоказ клавиатуры</string>
+    <string name="auto_launch_single">Открывать единственный результат</string>
     <string name="hide">Скрыть</string>
     <string name="status_bar">Показывать строку состояния</string>
     <string name="rename">Переименовать</string>

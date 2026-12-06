@@ -89,6 +89,7 @@
     <string name="okay">확인</string>
     <string name="cool">멋져요!</string>
     <string name="auto_show_keyboard">자동으로 키보드 표시</string>
+    <string name="auto_launch_single">검색 결과가 하나면 열기</string>
     <string name="hide">숨기기</string>
     <string name="status_bar">상단 상태 표시줄</string>
     <string name="rename">이름 바꾸기</string>

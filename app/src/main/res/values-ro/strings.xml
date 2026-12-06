@@ -89,6 +89,7 @@
     <string name="okay">Bine</string>
     <string name="cool">Super!</string>
     <string name="auto_show_keyboard">Afișează tastatura automat</string>
+    <string name="auto_launch_single">Deschide singurul rezultat</string>
     <string name="hide">Ascunde</string>
     <string name="status_bar">Bară de stare sus</string>
     <string name="rename">Redenumește</string>

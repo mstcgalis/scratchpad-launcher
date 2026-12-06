@@ -89,6 +89,7 @@
     <string name="okay">ตกลง</string>
     <string name="cool">เยี่ยม!</string>
     <string name="auto_show_keyboard">แสดงแป้นพิมพ์อัตโนมัติ</string>
+    <string name="auto_launch_single">เปิดผลการค้นหาเดียว</string>
     <string name="hide">ซ่อน</string>
     <string name="status_bar">แถบสถานะด้านบน</string>
     <string name="rename">เปลี่ยนชื่อ</string>

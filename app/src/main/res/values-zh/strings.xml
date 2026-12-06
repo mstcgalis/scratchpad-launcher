@@ -71,6 +71,7 @@
     <string name="_7">7</string>
     <string name="_8">8</string>
     <string name="auto_show_keyboard">自动显示键盘</string>
+    <string name="auto_launch_single">仅一个搜索结果时直接打开</string>
     <string name="hide">隐藏</string>
     <string name="status_bar">显示状态栏</string>
     <string name="rename">改名</string>
