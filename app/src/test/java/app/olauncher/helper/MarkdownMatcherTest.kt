@@ -208,6 +208,14 @@ class MarkdownMatcherTest {
     }
 
     @Test
+    fun `intent link keeps the whole intent uri`() {
+        val url = "intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.android.deskclock;end"
+        val matches = MarkdownMatcher.findMatches("[Clock]($url)")
+        assertEquals(url, matches.filterIsInstance<MarkdownMatch.Link>().single().url)
+        assertTrue(matches.none { it is MarkdownMatch.Inline })
+    }
+
+    @Test
     fun `link action wraps selection or url`() {
         assertEquals(MarkdownEdit(0, 4, "[word]()", 7, 7), MarkdownFormatter.edit("word", 0, 4, MarkdownAction.LINK))
         assertEquals(MarkdownEdit(0, 9, "[](https://x)", 1, 1), MarkdownFormatter.edit("https://x", 0, 9, MarkdownAction.LINK))
