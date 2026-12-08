@@ -135,7 +135,13 @@ class MarkdownEditText @JvmOverloads constructor(
             try {
                 // Pasted text can carry a crafted link: never reach our own (unexported) activities, and drop
                 // any flags (URI permission grants etc.) the URI asked for.
-                val intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME).apply { selector = null; flags = Intent.FLAG_ACTIVITY_NEW_TASK }
+                val intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME).apply {
+                    selector = null; flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                    // Drop any data the URI carried: a bare `intent://#Intent;…` link parses with an empty one,
+                    // and an intent with data never matches a data-less MAIN/LAUNCHER filter. The package the
+                    // URI names is what scopes the launch.
+                    data = null
+                }
                 val target = intent.resolveActivity(context.packageManager)?.packageName ?: return
                 if (target != context.packageName) context.startActivity(intent)
             } catch (_: Exception) {
