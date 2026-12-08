@@ -1,0 +1,4 @@
+- Launch apps from the note: [Clock](intent://#Intent;…;package=…;end)
+- Swiping the note no longer opens the app drawer when it was still scrolling
+- Option to keep the app list open when a search matches a single app
+- Returning home uses the system animation again
