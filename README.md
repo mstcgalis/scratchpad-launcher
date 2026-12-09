@@ -35,14 +35,35 @@ It's for anyone who keeps a shopping list, a phone number, or today's three task
 
 ## Features
 
-- **Always-visible scratchpad**: unlock your phone and start typing. Notes are saved as you type and survive reboots.
-- **Light markdown**: `# headings`, `**bold**`, `*italic*`, `<u>underline</u>`, `~~strike~~`, `==highlight==`, `` `code` ``, `[links](url)` (bare web links, emails and `+` phone numbers are tappable too), `- lists`, `- [ ]` checkboxes you can tick with a tap, and highlighted `#tags` and `@mentions`. Formatting marks are hidden until you tap to edit. Lists nest with indentation, deeper headings fade, and the scratchpad font is selectable. An optional formatting toolbar above the keyboard is off by default (Settings → Formatting toolbar).
-- **Type to launch**: swipe up, type a few letters, and the app opens as soon as there's only one match.
-- **Sync as `scratchpad.md`**: optionally mirror the scratchpad into a folder, e.g. an Obsidian vault synced to your other devices. See [backup and restore](#backup-and-restore).
-- **Small, fixed app list**: a handful of apps with no icons and no clutter. Rename, hide, and align them.
-- **Gestures**: double tap to lock, swipe left/right to open apps, swipe down for notifications or search.
-- **Readable**: separate text sizes for the scratchpad and the rest of the launcher, plus light and dark themes.
-- **Works with** dual apps, work profiles and private space.
+### The note
+
+- **Always open** — unlock and start typing. Saved as you type, survives reboots.
+- **Markdown that hides itself** — `# headings`, `**bold**`, `*italic*`, `<u>underline</u>`, `~~strike~~`, `==highlight==`, `` `code` ``, `[links](url)`, nested `- lists`, `#tags`, `@mentions`. The marks stay hidden until you tap to edit.
+- **Tickable to-dos** — write `- [ ]`, tap to tick it.
+- **Tappable** — web links, emails, `+421…` phone numbers, and `intent://` links that launch an app straight from the note.
+- **Sized by hand** — pinch to zoom the text, or pick font, size, line spacing and accent colour in Settings.
+- **Optional toolbar** — formatting buttons above the keyboard, off by default.
+- **Pages** — up to 5 notes, and paged home apps, under Settings → Experimental.
+
+### The apps
+
+- **Type to launch** — swipe up, type a few letters, the app opens as soon as one match is left.
+- **Small, fixed list** — a handful of apps, names not icons. Rename, hide, align, set columns and spacing.
+- **Gestures** — double tap to lock · swipe left/right to open two apps · swipe down for notifications or search.
+- **Multi-profile** — works with dual apps, work profile and private space.
+
+### The look
+
+- **Clock and date** — their own fonts and sizes, at the top or hidden; optional app widget and screen-time counter.
+- **Easy to read** — separate sizes for the note and the launcher, light / dark / system theme, any text colour.
+- **Any wallpaper** — optional wallpaper dim keeps the note legible over busy backgrounds.
+- **E-ink friendly** — e-reader screens are detected and animations dropped.
+
+### Your data
+
+- **Local by default** — the note lives in app storage, outside Android's cloud backup. Nothing leaves unless you say so.
+- **Sync as `scratchpad.md`** — point it at a folder (Obsidian vault, Syncthing dir) and it stays in sync both ways. [Details](#backup-and-restore).
+- **One-file backup** — note, apps and settings out to a file you choose, and back in again.
 
 ## Privacy
 
