@@ -355,6 +355,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     private fun initSwipeTouchListener() {
         val context = requireContext()
         binding.mainLayout.setOnTouchListener(getSwipeGestureListener(context))
+        binding.widgetFrame.onSwipeDown = ::swipeDownAction
         slots.forEach { it.setOnTouchListener(getViewSwipeTouchListener(context, it)) }
         // Sideways swipes on the clock and date always open the swipe apps, even with home pages.
         listOf(binding.clock, binding.date, binding.tvScreenTime)

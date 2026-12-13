@@ -84,7 +84,7 @@
             android:paddingBottom="56dp">
 
             <!-- Optional widget (Settings > Widget), right under the note -->
-            <FrameLayout
+            <app.olauncher.ui.WidgetFrame
                 android:id="@+id/widgetFrame"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
