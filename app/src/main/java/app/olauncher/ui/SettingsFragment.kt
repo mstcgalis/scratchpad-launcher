@@ -208,6 +208,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             ) {
                 prefs.recentAppsColumn = it
                 populateRecentApps()
+                updateHomeAppsNum(prefs.homeAppsNum, save = false)
                 if (it != RECENTS_OFF && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !requireContext().appUsagePermissionGranted()) {
                     requireContext().showToast(getString(R.string.recent_apps_permission), Toast.LENGTH_LONG)
                     startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
@@ -554,8 +555,11 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun updateHomeAppsNum(num: Int, save: Boolean = true) {
-        binding.homeAppsNum.text = num.toString()
-        binding.homeAppsNumBar.max = if (prefs.homeColumns == 3) Constants.HOME_PAGE_SLOTS else 8
+        // Recent apps take slots 5-8 (HomeFragment.populateHomeScreen), so only 4 pinned apps fit; the saved count is kept for when they're off.
+        val recentsOn = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && prefs.recentAppsColumn != RECENTS_OFF
+        val max = if (recentsOn) 4 else if (prefs.homeColumns == 3) Constants.HOME_PAGE_SLOTS else 8
+        binding.homeAppsNum.text = num.coerceAtMost(max).toString()
+        binding.homeAppsNumBar.max = max
         binding.homeAppsNumBar.progress = num
         if (!save) return
         prefs.homeAppsNum = num
