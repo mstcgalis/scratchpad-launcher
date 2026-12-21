@@ -168,7 +168,6 @@
     <string name="cheers">Skål!</string>
     <string name="notification_bar">Varslingslinje</string>
     <string name="private_space">Privat område</string>
-    <string name="experimental">Eksperimentelt</string>
     <string name="app_spacing">Appavstand</string>
     <string name="app_text_size">Tekststørrelse for apper</string>
     <string name="home_bottom_margin">Plass under startappene</string>

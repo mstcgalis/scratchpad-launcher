@@ -160,7 +160,6 @@
     <string name="backup_saved">Backup salvato</string>
     <string name="backup_failed">Impossibile salvare il file</string>
     <string name="restore_failed">Non è un file di testo o supera 1 MB</string>
-    <string name="experimental">Sperimentale</string>
     <string name="app_spacing">Spaziatura delle app</string>
     <string name="app_text_size">Dimensione testo delle app</string>
     <string name="home_bottom_margin">Spazio sotto le app della Home</string>

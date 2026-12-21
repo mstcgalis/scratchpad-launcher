@@ -159,7 +159,6 @@
     <string name="backup_saved">Kopia zapasowa zapisana</string>
     <string name="backup_failed">Nie udało się zapisać pliku</string>
     <string name="restore_failed">To nie jest plik tekstowy lub jest większy niż 1 MB</string>
-    <string name="experimental">Eksperymentalne</string>
     <string name="app_spacing">Odstęp aplikacji</string>
     <string name="app_text_size">Rozmiar tekstu aplikacji</string>
     <string name="home_bottom_margin">Odstęp pod aplikacjami ekranu głównego</string>

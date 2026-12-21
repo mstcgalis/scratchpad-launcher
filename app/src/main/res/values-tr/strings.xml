@@ -160,7 +160,6 @@
     <string name="backup_saved">Yedek kaydedildi</string>
     <string name="backup_failed">Dosya kaydedilemedi</string>
     <string name="restore_failed">Metin dosyası değil veya 1 MB\'tan büyük</string>
-    <string name="experimental">Deneysel</string>
     <string name="app_spacing">Uygulama aralığı</string>
     <string name="app_text_size">Uygulama metin boyutu</string>
     <string name="home_bottom_margin">Ana ekran uygulamalarının altındaki boşluk</string>

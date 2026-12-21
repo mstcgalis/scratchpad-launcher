@@ -160,7 +160,6 @@
     <string name="backup_saved">Резервная копия сохранена</string>
     <string name="backup_failed">Не удалось сохранить файл</string>
     <string name="restore_failed">Не текстовый файл или больше 1 МБ</string>
-    <string name="experimental">Экспериментальное</string>
     <string name="app_spacing">Отступы приложений</string>
     <string name="app_text_size">Размер текста приложений</string>
     <string name="home_bottom_margin">Отступ под приложениями главного экрана</string>

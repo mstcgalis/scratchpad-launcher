@@ -290,7 +290,7 @@ class Prefs(context: Context) {
         get() = prefs.getFloat(SCRATCHPAD_LINE_SPACING, 1.3f)
         set(value) = prefs.edit { putFloat(SCRATCHPAD_LINE_SPACING, value).apply() }
 
-    // Experimental (Settings > Experimental)
+    // Layout settings
 
     /** Vertical padding multiplier of app labels, home and drawer. */
     var appSpacing: Float

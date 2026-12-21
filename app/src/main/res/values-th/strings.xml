@@ -169,7 +169,6 @@
     <string name="cheers">ชนแก้ว!</string>
     <string name="notification_bar">แถบการแจ้งเตือน</string>
     <string name="private_space">พื้นที่ส่วนตัว</string>
-    <string name="experimental">ทดลอง</string>
     <string name="app_spacing">ระยะห่างระหว่างแอป</string>
     <string name="app_text_size">ขนาดข้อความแอป</string>
     <string name="home_bottom_margin">พื้นที่ใต้แอปหน้าจอหลัก</string>

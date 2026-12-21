@@ -49,7 +49,7 @@
             android:textColor="?attr/primaryColor"
             android:textColorHint="?attr/primaryColorTrans50" />
 
-        <!-- Experimental note pages: swipe sideways on the note -->
+        <!-- Note pages: swipe sideways on the note -->
         <TextView
             android:id="@+id/notePageDots"
             style="@style/TextSmall"
@@ -294,7 +294,7 @@
 
             </LinearLayout>
 
-            <!-- Experimental home pages: swipe sideways on the apps -->
+            <!-- Home pages: swipe sideways on the apps -->
             <TextView
                 android:id="@+id/homePageDots"
                 style="@style/TextSmall"

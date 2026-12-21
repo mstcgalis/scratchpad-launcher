@@ -155,7 +155,6 @@
     <string name="backup_saved">הגיבוי נשמר</string>
     <string name="backup_failed">לא ניתן לשמור את הקובץ</string>
     <string name="restore_failed">זה לא קובץ טקסט, או שהוא גדול מ-1 MB</string>
-    <string name="experimental">ניסיוני</string>
     <string name="app_spacing">ריווח בין אפליקציות</string>
     <string name="app_text_size">גודל טקסט האפליקציות</string>
     <string name="home_bottom_margin">רווח מתחת לאפליקציות מסך הבית</string>

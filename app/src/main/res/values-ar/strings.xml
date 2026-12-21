@@ -157,7 +157,6 @@
     <string name="backup_saved">تم حفظ النسخة الاحتياطية</string>
     <string name="backup_failed">تعذّر حفظ الملف</string>
     <string name="restore_failed">ليس ملفًا نصيًا، أو أكبر من 1 ميغابايت</string>
-    <string name="experimental">تجريبي</string>
     <string name="app_spacing">تباعد التطبيقات</string>
     <string name="app_text_size">حجم نص التطبيقات</string>
     <string name="home_bottom_margin">المسافة أسفل تطبيقات الشاشة الرئيسية</string>

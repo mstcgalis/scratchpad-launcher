@@ -158,7 +158,6 @@
     <string name="backup_saved">Sigurnosna kopija spremljena</string>
     <string name="backup_failed">Datoteku nije moguće spremiti</string>
     <string name="restore_failed">Nije tekstualna datoteka ili je veća od 1 MB</string>
-    <string name="experimental">Eksperimentalno</string>
     <string name="app_spacing">Razmak aplikacija</string>
     <string name="app_text_size">Veličina teksta aplikacija</string>
     <string name="home_bottom_margin">Prostor ispod početnih aplikacija</string>

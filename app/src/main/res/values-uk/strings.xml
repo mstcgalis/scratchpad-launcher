@@ -160,7 +160,6 @@
     <string name="backup_saved">Резервну копію збережено</string>
     <string name="backup_failed">Не вдалося зберегти файл</string>
     <string name="restore_failed">Не текстовий файл або більше 1 МБ</string>
-    <string name="experimental">Експериментальне</string>
     <string name="app_spacing">Відступи додатків</string>
     <string name="app_text_size">Розмір тексту додатків</string>
     <string name="home_bottom_margin">Відступ під додатками головного екрана</string>

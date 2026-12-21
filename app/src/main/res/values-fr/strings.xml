@@ -159,7 +159,6 @@
     <string name="backup_saved">Sauvegarde enregistrée</string>
     <string name="backup_failed">Impossible d\'enregistrer le fichier</string>
     <string name="restore_failed">Pas un fichier texte, ou plus de 1 Mo</string>
-    <string name="experimental">Expérimental</string>
     <string name="app_spacing">Espacement des applis</string>
     <string name="app_text_size">Taille du texte des applis</string>
     <string name="home_bottom_margin">Espace sous les applis d\'accueil</string>

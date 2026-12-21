@@ -173,7 +173,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         (binding.homeAppsLayout.layoutParams as FrameLayout.LayoutParams).gravity = Gravity.BOTTOM
     }
 
-    /** Settings > Experimental: space under the apps, one app column, clock above the note (portrait only). */
+    /** Layout settings: space under the apps, one app column, clock above the note (portrait only). */
     private fun applyHomeLayout() {
         binding.homeAppsLayout.updatePadding(bottom = prefs.homeBottomMargin.dpToPx())
         binding.mainLayout.setBackgroundColor(

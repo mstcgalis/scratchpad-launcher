@@ -43,7 +43,7 @@ It's for anyone who keeps a shopping list, a phone number, or today's three task
 - **Tappable** — web links, emails, `+421…` phone numbers, and `intent://` links that launch an app straight from the note.
 - **Sized by hand** — pinch to zoom the text, or pick font, size, line spacing and accent colour in Settings.
 - **Optional toolbar** — formatting buttons above the keyboard, off by default.
-- **Pages** — up to 5 notes, and paged home apps, under Settings → Experimental.
+- **Pages** — up to 5 notes (Settings → Scratchpad) and paged home apps (Settings → Home screen).
 
 ### The apps
 

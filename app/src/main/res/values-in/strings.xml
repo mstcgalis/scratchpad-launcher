@@ -158,7 +158,6 @@
     <string name="backup_saved">Cadangan disimpan</string>
     <string name="backup_failed">Tidak dapat menyimpan file</string>
     <string name="restore_failed">Bukan file teks, atau lebih dari 1 MB</string>
-    <string name="experimental">Eksperimental</string>
     <string name="app_spacing">Jarak aplikasi</string>
     <string name="app_text_size">Ukuran teks aplikasi</string>
     <string name="home_bottom_margin">Ruang di bawah aplikasi layar utama</string>

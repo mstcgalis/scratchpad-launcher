@@ -161,7 +161,6 @@
     <string name="backup_saved">Biztonsági mentés elmentve</string>
     <string name="backup_failed">Nem sikerült menteni a fájlt</string>
     <string name="restore_failed">Nem szöveges fájl, vagy nagyobb mint 1 MB</string>
-    <string name="experimental">Kísérleti</string>
     <string name="app_spacing">Alkalmazások távolsága</string>
     <string name="app_text_size">Alkalmazások szövegmérete</string>
     <string name="home_bottom_margin">Hely a kezdőképernyő alkalmazásai alatt</string>

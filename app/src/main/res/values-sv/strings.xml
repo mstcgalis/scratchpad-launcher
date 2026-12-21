@@ -158,7 +158,6 @@
     <string name="backup_saved">Säkerhetskopia sparad</string>
     <string name="backup_failed">Det gick inte att spara filen</string>
     <string name="restore_failed">Inte en textfil, eller större än 1 MB</string>
-    <string name="experimental">Experimentellt</string>
     <string name="app_spacing">Appavstånd</string>
     <string name="app_text_size">Textstorlek för appar</string>
     <string name="home_bottom_margin">Utrymme under startapparna</string>

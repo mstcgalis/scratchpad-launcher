@@ -363,7 +363,7 @@ class AppDrawerFragment : BaseFragment() {
         updateCategoryRow(apps)
     }
 
-    // Experimental: one chip per emoji that starts an app name; tap filters, tap again clears
+    // One chip per emoji that starts an app name; tap filters, tap again clears
     private fun updateCategoryRow(apps: List<AppModel>) {
         val categories = if (prefs.drawerCategories && flag == Constants.FLAG_LAUNCH_APP)
             AppCategories.all(apps.map { it.appLabel }) else emptyList()

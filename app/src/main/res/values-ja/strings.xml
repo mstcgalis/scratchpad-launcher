@@ -160,7 +160,6 @@
     <string name="backup_saved">バックアップを保存しました</string>
     <string name="backup_failed">ファイルを保存できませんでした</string>
     <string name="restore_failed">テキストファイルではないか、1 MB を超えています</string>
-    <string name="experimental">試験運用</string>
     <string name="app_spacing">アプリの間隔</string>
     <string name="app_text_size">アプリの文字サイズ</string>
     <string name="home_bottom_margin">ホームのアプリの下の余白</string>

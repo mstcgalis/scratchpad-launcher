@@ -161,7 +161,6 @@
     <string name="backup_saved">备份已保存</string>
     <string name="backup_failed">无法保存文件</string>
     <string name="restore_failed">不是文本文件，或大于 1 MB</string>
-    <string name="experimental">实验性</string>
     <string name="app_spacing">应用间距</string>
     <string name="app_text_size">应用文字大小</string>
     <string name="home_bottom_margin">主屏幕应用下方的间距</string>

@@ -69,7 +69,7 @@
         android:requiresFadingEdge="vertical"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
-    <!-- Experimental: emoji categories (from app names), tap to filter; rides the keyboard like the note's format toolbar -->
+    <!-- Emoji categories (from app names), tap to filter; rides the keyboard like the note's format toolbar -->
     <HorizontalScrollView
         android:id="@+id/categoryRow"
         android:layout_width="match_parent"

@@ -80,6 +80,28 @@
 
                     <TextView
                         style="@style/SettingsTitle"
+                        android:text="@string/home_columns" />
+
+                    <TextView
+                        android:id="@+id/homeColumnsValue"
+                        style="@style/SettingsSummary" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/SettingsRow">
+
+                    <TextView
+                        style="@style/SettingsTitle"
+                        android:text="@string/home_pages" />
+
+                    <TextView
+                        android:id="@+id/homePagesValue"
+                        style="@style/SettingsSummary" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/SettingsRow">
+
+                    <TextView
+                        style="@style/SettingsTitle"
                         android:text="@string/widget" />
 
                     <TextView
@@ -378,6 +400,17 @@
                         tools:text="1.3" />
                 </LinearLayout>
 
+                <LinearLayout style="@style/SettingsRow">
+
+                    <TextView
+                        style="@style/SettingsTitle"
+                        android:text="@string/note_pages" />
+
+                    <TextView
+                        android:id="@+id/notePagesValue"
+                        style="@style/SettingsSummary" />
+                </LinearLayout>
+
                 <TextView
                     android:id="@+id/syncFolder"
                     style="@style/SettingsAction"
@@ -449,46 +482,6 @@
                     <androidx.appcompat.widget.SwitchCompat
                         android:id="@+id/toggleLock"
                         style="@style/SettingsSwitch" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <TextView
-                style="@style/SettingsHeader"
-                android:text="@string/experimental" />
-
-            <LinearLayout style="@style/SettingsCard">
-
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        style="@style/SettingsTitle"
-                        android:text="@string/home_columns" />
-
-                    <TextView
-                        android:id="@+id/homeColumnsValue"
-                        style="@style/SettingsSummary" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        style="@style/SettingsTitle"
-                        android:text="@string/note_pages" />
-
-                    <TextView
-                        android:id="@+id/notePagesValue"
-                        style="@style/SettingsSummary" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/SettingsRow">
-
-                    <TextView
-                        style="@style/SettingsTitle"
-                        android:text="@string/home_pages" />
-
-                    <TextView
-                        android:id="@+id/homePagesValue"
-                        style="@style/SettingsSummary" />
                 </LinearLayout>
             </LinearLayout>
 
