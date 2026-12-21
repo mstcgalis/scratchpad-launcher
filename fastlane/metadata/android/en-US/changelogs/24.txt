@@ -1,0 +1,2 @@
+- Swiping down over the widget opens notifications again
+- The home apps slider stops at 4 while the recent apps column is on
