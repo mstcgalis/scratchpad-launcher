@@ -6,12 +6,14 @@ import android.provider.DocumentsContract.*
 import androidx.core.net.toUri
 import app.olauncher.data.Prefs
 
-/** Mirrors the scratchpad to scratchpad.md in a user-picked SAF folder (e.g. an Obsidian vault). */
+/** Mirrors each note page to scratchpad.md, scratchpad-2.md, … in a user-picked SAF folder (e.g. an Obsidian vault). */
 object ScratchpadSync {
-    private const val NAME = "scratchpad.md"
     private const val OLD_NAME = "scratchpad.txt"
 
-    private fun fileUri(context: Context, prefs: Prefs, create: Boolean): Uri? {
+    internal fun fileName(page: Int) = if (page == 0) "scratchpad.md" else "scratchpad-${page + 1}.md"
+
+    private fun fileUri(context: Context, prefs: Prefs, page: Int, create: Boolean): Uri? {
+        val name = fileName(page)
         if (prefs.syncFolderUri.isEmpty()) return null
         val tree = prefs.syncFolderUri.toUri()
         val resolver = context.contentResolver
@@ -22,13 +24,13 @@ object ScratchpadSync {
         )?.use { c ->
             var old: Uri? = null
             while (c.moveToNext()) when (c.getString(1)) {
-                NAME -> return buildDocumentUriUsingTree(tree, c.getString(0))
-                OLD_NAME -> old = buildDocumentUriUsingTree(tree, c.getString(0))
+                name -> return buildDocumentUriUsingTree(tree, c.getString(0))
+                OLD_NAME -> if (page == 0) old = buildDocumentUriUsingTree(tree, c.getString(0))
             }
-            old?.let { return renameDocument(resolver, it, NAME) }
+            old?.let { return renameDocument(resolver, it, name) }
         }
         // octet-stream: any text/* type makes the provider append its own extension (scratchpad.md.txt)
-        return if (create) createDocument(resolver, buildDocumentUriUsingTree(tree, parentId), "application/octet-stream", NAME) else null
+        return if (create) createDocument(resolver, buildDocumentUriUsingTree(tree, parentId), "application/octet-stream", name) else null
     }
 
     private fun lastModified(context: Context, uri: Uri): Long =
@@ -45,19 +47,23 @@ object ScratchpadSync {
     internal fun shouldWrite(file: String, note: String) = file != note && (note.isNotBlank() || file.isBlank())
 
     /** Writes the note if it differs from the file. ponytail: local wins on pause; no merge, add one if conflicts bite. */
-    fun write(context: Context, prefs: Prefs, text: String) = runCatching {
-        val uri = fileUri(context, prefs, create = true) ?: return@runCatching
+    fun write(context: Context, prefs: Prefs, page: Int, text: String) = runCatching {
+        val uri = fileUri(context, prefs, page, create = true) ?: return@runCatching
         if (shouldWrite(read(context, uri), text))
             context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) }
-        prefs.syncLastModified = lastModified(context, uri)
+        prefs.setSyncLastModified(page, lastModified(context, uri))
     }
 
     /** Returns the file's text if it was changed externally since we last synced and differs from the note. */
-    fun readIfChanged(context: Context, prefs: Prefs): String? = runCatching {
-        val uri = fileUri(context, prefs, create = false) ?: return null
+    fun readIfChanged(context: Context, prefs: Prefs, page: Int): String? = runCatching {
+        val uri = fileUri(context, prefs, page, create = false) ?: return null
         val modified = lastModified(context, uri)
-        if (modified <= prefs.syncLastModified) return null
-        prefs.syncLastModified = modified
-        read(context, uri).takeIf { it != prefs.scratchpadText }
+        if (modified <= prefs.getSyncLastModified(page)) return null
+        prefs.setSyncLastModified(page, modified)
+        read(context, uri).takeIf { it != prefs.getScratchpadPage(page) }
     }.getOrNull()
+
+    /** Pulls an externally edited page into prefs and returns it, or null if unchanged. */
+    fun pull(context: Context, prefs: Prefs, page: Int): String? =
+        readIfChanged(context, prefs, page)?.also { prefs.setScratchpadPage(page, it) }
 }

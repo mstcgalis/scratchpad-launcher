@@ -7,10 +7,11 @@ import org.json.JSONObject
 object Backup {
     private const val FORMAT = "scratchpad-launcher-backup"
 
-    class Data(val settings: Map<String, Any>, val scratchpad: String)
+    /** [pages] holds every note page, the first one is the main note. */
+    class Data(val settings: Map<String, Any>, val pages: List<String>)
 
     // SharedPreferences values are typed, JSON numbers aren't, so each entry is stored as [type, value].
-    fun encode(settings: Map<String, *>, scratchpad: String): String {
+    fun encode(settings: Map<String, *>, pages: List<String>): String {
         val entries = JSONObject()
         for ((key, value) in settings) {
             val typed = when (value) {
@@ -27,7 +28,8 @@ object Backup {
         return JSONObject()
             .put("format", FORMAT)
             .put("version", 1)
-            .put("scratchpad", scratchpad)
+            .put("scratchpad", pages.first()) // older versions only read this
+            .put("pages", JSONArray(pages))
             .put("settings", entries)
             .toString(2)
     }
@@ -49,6 +51,7 @@ object Backup {
                 else -> error("Unknown setting type $type")
             }
         }
-        return Data(settings, root.getString("scratchpad"))
+        val pages = root.optJSONArray("pages")?.let { a -> (0 until a.length()).map { a.getString(it) } }
+        return Data(settings, pages?.takeIf { it.isNotEmpty() } ?: listOf(root.getString("scratchpad")))
     }
 }

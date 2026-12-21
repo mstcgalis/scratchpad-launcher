@@ -83,8 +83,8 @@ Single Gradle module, built with [`just`](https://github.com/casey/just): `just 
 
 ## Backup and restore
 
-- **One-off file**: **Settings → Back up** saves everything to a file of your choosing (default `scratchpad-launcher-backup.json`): the note, home apps and their renames, hidden apps, drawer renames and all settings. **Restore** loads such a file (up to 1 MB) after asking you to confirm, replacing all of it. A plain text file (e.g. an older `scratchpad.md` backup) replaces just the note. The sync folder is not included, since its permission is tied to the device.
-- **Continuous**: **Settings → Sync folder** keeps `scratchpad.md` in a folder up to date whenever you leave the launcher, and picks up edits made to that file from outside (Syncthing, Obsidian, etc.) within a few seconds. Long-press to stop syncing. If the scratchpad already has text when you pick a folder, it overwrites any `scratchpad.md` there; nothing is merged and the latest write wins.
+- **One-off file**: **Settings → Back up** saves everything to a file of your choosing (default `scratchpad-launcher-backup.json`): every note page, home apps and their renames, hidden apps, drawer renames and all settings. **Restore** loads such a file (up to 1 MB) after asking you to confirm, replacing all of it. A plain text file (e.g. an older `scratchpad.md` backup) replaces just the note. The sync folder is not included, since its permission is tied to the device.
+- **Continuous**: **Settings → Sync folder** keeps `scratchpad.md` (plus `scratchpad-2.md`, `scratchpad-3.md`, … for extra note pages) in a folder up to date whenever you leave the launcher, and picks up edits made to those files from outside (Syncthing, Obsidian, etc.) within a few seconds. Long-press to stop syncing. When you pick a folder, each page that already has text overwrites its file there, and blank pages adopt an existing file; nothing is merged and the latest write wins.
 
 ## License
 

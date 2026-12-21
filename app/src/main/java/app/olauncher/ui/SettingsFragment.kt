@@ -109,7 +109,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     private val exportScratchpad = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         viewModel.isPickingDocument = false
         uri ?: return@registerForActivityResult
-        val backup = Backup.encode(prefs.allSettings, prefs.scratchpadText)
+        val backup = Backup.encode(prefs.allSettings, (0 until prefs.scratchpadPages).map(prefs::getScratchpadPage))
         val ok = runCatching {
             requireContext().contentResolver.openOutputStream(uri, "wt")!!.use { it.write(backup.toByteArray()) }
         }.isSuccess
@@ -139,9 +139,10 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             .setMessage(if (full != null) R.string.restore_full_confirmation else R.string.restore_confirmation)
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.restore_scratchpad) { _, _ ->
-                val note = full?.scratchpad ?: text
-                prefs.scratchpadText = note
-                ScratchpadSync.write(context, prefs, note)
+                (full?.pages ?: listOf(text)).forEachIndexed { page, note ->
+                    prefs.setScratchpadPage(page, note)
+                    ScratchpadSync.write(context, prefs, page, note)
+                }
                 if (full != null) {
                     prefs.replaceSettings(full.settings)
                     AppCompatDelegate.setDefaultNightMode(prefs.appTheme)
@@ -158,10 +159,12 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         )
         prefs.syncFolderUri = uri.toString()
-        prefs.syncLastModified = 0L
-        // Blank note adopts an existing file; otherwise the note is written out.
-        if (prefs.scratchpadText.isBlank()) ScratchpadSync.readIfChanged(requireContext(), prefs)?.let { prefs.scratchpadText = it }
-        else ScratchpadSync.write(requireContext(), prefs, prefs.scratchpadText)
+        prefs.resetSyncLastModified()
+        // Per page: a blank page adopts an existing file; otherwise the page is written out.
+        for (page in 0 until prefs.scratchpadPages) {
+            if (prefs.getScratchpadPage(page).isBlank()) ScratchpadSync.pull(requireContext(), prefs, page)
+            else ScratchpadSync.write(requireContext(), prefs, page, prefs.getScratchpadPage(page))
+        }
         requireContext().showToast(getString(R.string.sync_folder_set))
     }
 

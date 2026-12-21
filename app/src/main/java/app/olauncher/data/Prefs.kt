@@ -141,9 +141,11 @@ class Prefs(context: Context) {
         get() = scratchpadPrefs.getString(SYNC_FOLDER_URI, "").toString()
         set(value) = scratchpadPrefs.edit { putString(SYNC_FOLDER_URI, value).apply() }
 
-    var syncLastModified: Long
-        get() = scratchpadPrefs.getLong(SYNC_LAST_MODIFIED, 0L)
-        set(value) = scratchpadPrefs.edit { putLong(SYNC_LAST_MODIFIED, value).apply() }
+    /** Synced file's mtime per note page; page 0 keeps the original key. */
+    private fun syncKey(page: Int) = if (page == 0) SYNC_LAST_MODIFIED else "${SYNC_LAST_MODIFIED}_$page"
+    fun getSyncLastModified(page: Int) = scratchpadPrefs.getLong(syncKey(page), 0L)
+    fun setSyncLastModified(page: Int, value: Long) = scratchpadPrefs.edit { putLong(syncKey(page), value) }
+    fun resetSyncLastModified() = scratchpadPrefs.edit { scratchpadPrefs.all.keys.filter { it.startsWith(SYNC_LAST_MODIFIED) }.forEach(::remove) }
 
     var scratchpadText: String
         get() = scratchpadPrefs.getString(SCRATCHPAD_TEXT, "").toString()

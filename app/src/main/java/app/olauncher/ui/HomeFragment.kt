@@ -230,10 +230,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         super.onResume()
         populateHomeScreen(false)
         viewModel.isOlauncherDefault()
-        if (notePage == 0) ScratchpadSync.readIfChanged(requireContext(), prefs)?.let {
-            prefs.scratchpadText = it
-            binding.scratchpad.setText(it)
-        }
+        ScratchpadSync.pull(requireContext(), prefs, notePage)?.let { binding.scratchpad.setText(it) }
         if (prefs.showStatusBar) showStatusBar()
         else hideStatusBar()
 
@@ -241,11 +238,8 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         syncPollJob = viewLifecycleOwner.lifecycleScope.launch {
             while (isActive) {
                 delay(3000)
-                if (binding.scratchpad.isFocused || notePage != 0) continue
-                ScratchpadSync.readIfChanged(requireContext(), prefs)?.let {
-                    prefs.scratchpadText = it
-                    binding.scratchpad.setText(it)
-                }
+                if (binding.scratchpad.isFocused) continue
+                ScratchpadSync.pull(requireContext(), prefs, notePage)?.let { binding.scratchpad.setText(it) }
             }
         }
     }
@@ -649,9 +643,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         scratchpadDebouncer.cancel()
         val text = binding.scratchpad.text.toString()
         prefs.setScratchpadPage(notePage, text)
-        if (notePage == 0) ScratchpadSync.write(requireContext(), prefs, text)
+        ScratchpadSync.write(requireContext(), prefs, notePage, text)
         notePage = page
         prefs.scratchpadPage = page
+        ScratchpadSync.pull(requireContext(), prefs, page)
         binding.scratchpad.setText(prefs.getScratchpadPage(page))
         binding.scratchpad.scrollTo(0, 0)
         updatePageDots()
@@ -1094,8 +1089,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         scratchpadDebouncer.cancel()
         binding.scratchpad.text?.toString()?.let {
             prefs.setScratchpadPage(notePage, it)
-            // Only page 0 is the synced note.
-            if (notePage == 0) ScratchpadSync.write(requireContext(), prefs, it)
+            ScratchpadSync.write(requireContext(), prefs, notePage, it)
         }
     }
 
