@@ -1,0 +1,1 @@
+- fix(sync): sync and back up every note page
