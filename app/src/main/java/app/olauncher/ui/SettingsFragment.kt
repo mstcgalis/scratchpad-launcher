@@ -42,6 +42,7 @@ import app.olauncher.helper.isTablet
 import app.olauncher.helper.openAppInfo
 import app.olauncher.helper.openUrl
 import app.olauncher.helper.rateApp
+import app.olauncher.helper.PageSync
 import app.olauncher.helper.ScratchpadSync
 import app.olauncher.helper.shareApp
 import app.olauncher.helper.showToast
@@ -109,7 +110,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     private val exportScratchpad = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         viewModel.isPickingDocument = false
         uri ?: return@registerForActivityResult
-        val backup = Backup.encode(prefs.allSettings, (0 until prefs.scratchpadPages).map(prefs::getScratchpadPage))
+        val backup = Backup.encode(prefs.allSettings, List(PageSync.MAX_PAGES, prefs::getScratchpadPage))
         val ok = runCatching {
             requireContext().contentResolver.openOutputStream(uri, "wt")!!.use { it.write(backup.toByteArray()) }
         }.isSuccess
@@ -139,10 +140,11 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             .setMessage(if (full != null) R.string.restore_full_confirmation else R.string.restore_confirmation)
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.restore_scratchpad) { _, _ ->
-                (full?.pages ?: listOf(text)).forEachIndexed { page, note ->
-                    prefs.setScratchpadPage(page, note)
-                    ScratchpadSync.write(context, prefs, page, note)
-                }
+                // Synced on the next resume of the home screen, as an edit made on the phone.
+                val pages = full?.pages?.take(PageSync.MAX_PAGES)
+                    ?: PageSync.parse(text).let { if (it.drop(1).all(String::isBlank)) it.take(1) else it }
+                pages.forEachIndexed(prefs::setScratchpadPage)
+                if (full == null) showAllPages()
                 if (full != null) {
                     prefs.replaceSettings(full.settings)
                     AppCompatDelegate.setDefaultNightMode(prefs.appTheme)
@@ -152,6 +154,12 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             .show()
     }
 
+    /** Raises the page count so no page with text stays hidden. */
+    private fun showAllPages() {
+        val last = (0 until PageSync.MAX_PAGES).lastOrNull { prefs.getScratchpadPage(it).isNotBlank() } ?: 0
+        if (last >= prefs.scratchpadPages) prefs.scratchpadPages = last + 1
+    }
+
     private val pickSyncFolder = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         viewModel.isPickingDocument = false
         uri ?: return@registerForActivityResult
@@ -159,12 +167,10 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         )
         prefs.syncFolderUri = uri.toString()
-        prefs.resetSyncLastModified()
-        // Per page: a blank page adopts an existing file; otherwise the page is written out.
-        for (page in 0 until prefs.scratchpadPages) {
-            if (prefs.getScratchpadPage(page).isBlank()) ScratchpadSync.pull(requireContext(), prefs, page)
-            else ScratchpadSync.write(requireContext(), prefs, page, prefs.getScratchpadPage(page))
-        }
+        // Forget the previous folder: what's in this file and on the phone gets combined.
+        prefs.resetSync()
+        ScratchpadSync.sync(requireContext(), prefs)
+        showAllPages()
         requireContext().showToast(getString(R.string.sync_folder_set))
     }
 

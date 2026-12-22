@@ -141,11 +141,27 @@ class Prefs(context: Context) {
         get() = scratchpadPrefs.getString(SYNC_FOLDER_URI, "").toString()
         set(value) = scratchpadPrefs.edit { putString(SYNC_FOLDER_URI, value).apply() }
 
-    /** Synced file's mtime per note page; page 0 keeps the original key. */
-    private fun syncKey(page: Int) = if (page == 0) SYNC_LAST_MODIFIED else "${SYNC_LAST_MODIFIED}_$page"
-    fun getSyncLastModified(page: Int) = scratchpadPrefs.getLong(syncKey(page), 0L)
-    fun setSyncLastModified(page: Int, value: Long) = scratchpadPrefs.edit { putLong(syncKey(page), value) }
-    fun resetSyncLastModified() = scratchpadPrefs.edit { scratchpadPrefs.all.keys.filter { it.startsWith(SYNC_LAST_MODIFIED) }.forEach(::remove) }
+    /** The synced file's content at the last successful sync; null before the first one. */
+    var syncBase: String?
+        get() = scratchpadPrefs.getString("SYNC_BASE", null)
+        set(value) = scratchpadPrefs.edit { putString("SYNC_BASE", value) }
+
+    /** A write not yet confirmed, so a cut-off file isn't mistaken for an outside edit. */
+    var syncWriting: String?
+        get() = scratchpadPrefs.getString("SYNC_WRITING", null)
+        set(value) = scratchpadPrefs.edit { putString("SYNC_WRITING", value) }
+
+    /** All pages and the pending write reach disk together, before the file is touched. */
+    fun commitPages(pages: List<String>, writing: String?) = scratchpadPrefs.edit(commit = true) {
+        pages.forEachIndexed { page, text -> putString(if (page == 0) SCRATCHPAD_TEXT else "SCRATCHPAD_TEXT_$page", text) }
+        putString("SYNC_WRITING", writing)
+    }
+
+    // 2026.12.2 synced page N to its own file and kept this key for it.
+    fun hasLegacySync(page: Int) = scratchpadPrefs.contains("${SYNC_LAST_MODIFIED}_$page")
+    fun clearLegacySync(page: Int) = scratchpadPrefs.edit { remove("${SYNC_LAST_MODIFIED}_$page") }
+
+    fun resetSync() = scratchpadPrefs.edit { remove("SYNC_BASE"); remove("SYNC_WRITING") }
 
     var scratchpadText: String
         get() = scratchpadPrefs.getString(SCRATCHPAD_TEXT, "").toString()

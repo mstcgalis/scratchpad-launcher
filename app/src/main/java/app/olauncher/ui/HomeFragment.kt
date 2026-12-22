@@ -230,7 +230,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         super.onResume()
         populateHomeScreen(false)
         viewModel.isOlauncherDefault()
-        ScratchpadSync.pull(requireContext(), prefs, notePage)?.let { binding.scratchpad.setText(it) }
+        syncNote()
         if (prefs.showStatusBar) showStatusBar()
         else hideStatusBar()
 
@@ -238,8 +238,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         syncPollJob = viewLifecycleOwner.lifecycleScope.launch {
             while (isActive) {
                 delay(3000)
-                if (binding.scratchpad.isFocused) continue
-                ScratchpadSync.pull(requireContext(), prefs, notePage)?.let { binding.scratchpad.setText(it) }
+                if (!binding.scratchpad.isFocused) syncNote()
             }
         }
     }
@@ -639,14 +638,19 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         animate().translationX(0f).alpha(1f).setDuration(150).start()
     }
 
-    private fun showNotePage(page: Int) {
+    /** Saves the visible page, syncs all pages, and shows what came in from outside. */
+    private fun syncNote() {
         scratchpadDebouncer.cancel()
-        val text = binding.scratchpad.text.toString()
-        prefs.setScratchpadPage(notePage, text)
-        ScratchpadSync.write(requireContext(), prefs, notePage, text)
+        prefs.setScratchpadPage(notePage, binding.scratchpad.text.toString())
+        ScratchpadSync.sync(requireContext(), prefs)
+        val synced = prefs.getScratchpadPage(notePage)
+        if (synced != binding.scratchpad.text.toString()) binding.scratchpad.setText(synced)
+    }
+
+    private fun showNotePage(page: Int) {
+        syncNote()
         notePage = page
         prefs.scratchpadPage = page
-        ScratchpadSync.pull(requireContext(), prefs, page)
         binding.scratchpad.setText(prefs.getScratchpadPage(page))
         binding.scratchpad.scrollTo(0, 0)
         updatePageDots()
@@ -1086,11 +1090,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     override fun onPause() {
         super.onPause()
         syncPollJob?.cancel()
-        scratchpadDebouncer.cancel()
-        binding.scratchpad.text?.toString()?.let {
-            prefs.setScratchpadPage(notePage, it)
-            ScratchpadSync.write(requireContext(), prefs, notePage, it)
-        }
+        syncNote()
     }
 
     override fun onDestroyView() {
