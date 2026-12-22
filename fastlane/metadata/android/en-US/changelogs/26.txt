@@ -1,0 +1,5 @@
+- Sync now keeps all note pages in one file, scratchpad.md, with a "# Page 2" heading before each extra page
+- Old scratchpad-2.md … -5.md files are merged in, then removed
+- Edits from your phone and computer are merged page by page
+- Fixed: a renamed file, deleted headings and repeated lines could cause copies or lost text
+- Less file reading while the launcher is open

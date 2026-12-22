@@ -189,8 +189,6 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             dateTime.updatePadding(left = 24.dpToPx(), top = 48.dpToPx(), right = 24.dpToPx())
             binding.homeColumns.addView(dateTime, 0, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
             binding.date.updatePadding(bottom = 0)
-            // Room for the page dots only when they show; otherwise the note starts right under the date.
-            binding.scratchpad.updatePadding(top = (if (prefs.scratchpadPages > 1) 20 else 4).dpToPx())
             (binding.notePageDots.layoutParams as ViewGroup.MarginLayoutParams).topMargin = 0
         }
     }
@@ -238,7 +236,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         syncPollJob = viewLifecycleOwner.lifecycleScope.launch {
             while (isActive) {
                 delay(3000)
-                if (!binding.scratchpad.isFocused) syncNote()
+                if (!binding.scratchpad.isFocused) syncNote(ifChanged = true)
             }
         }
     }
@@ -639,10 +637,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     /** Saves the visible page, syncs all pages, and shows what came in from outside. */
-    private fun syncNote() {
+    private fun syncNote(ifChanged: Boolean = false) {
         scratchpadDebouncer.cancel()
         prefs.setScratchpadPage(notePage, binding.scratchpad.text.toString())
-        ScratchpadSync.sync(requireContext(), prefs)
+        ScratchpadSync.sync(requireContext(), prefs, ifChanged)
         updatePageDots()
         val synced = prefs.getScratchpadPage(notePage)
         if (synced != binding.scratchpad.text.toString()) binding.scratchpad.setText(synced)
@@ -660,6 +658,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     private fun updatePageDots() {
         fun dots(count: Int, current: Int) = (0 until count).joinToString(" ") { if (it == current) "●" else "○" }
         binding.notePageDots.isVisible = prefs.scratchpadPages > 1
+        // Room for the page dots only when they show; otherwise the note starts right under the date.
+        // Set here, not in applyHomeLayout, because a page can arrive from outside while the screen is open.
+        if (prefs.dateTimeTop && resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE)
+            binding.scratchpad.updatePadding(top = (if (prefs.scratchpadPages > 1) 20 else 4).dpToPx())
         binding.notePageDots.text = dots(prefs.scratchpadPages, notePage)
         binding.homePageDots.isVisible = prefs.homePages > 1
         binding.homePageDots.text = dots(prefs.homePages, prefs.homePage)

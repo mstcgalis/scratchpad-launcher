@@ -74,19 +74,22 @@ object PageSync {
         val torn = writing != null && file != null && writing.encodeToByteArray().let { full ->
             file.size < full.size && file.indices.all { file[it] == full[it] }
         }
+        // A write that landed but was never confirmed is what the file last held: it's the base.
+        val landed = writing != null && file != null && writing.encodeToByteArray().contentEquals(file)
+        val known = if (landed) writing else base
         val text = when {
-            torn -> base.orEmpty()
+            torn -> known.orEmpty()
             file == null -> null
             else -> file.decodeToString().takeIf { it.encodeToByteArray().contentEquals(file) } ?: return null
         }
         val inFile = text?.let {
             // First sync and the file is just page 1: a heading-like line was typed there, don't split it.
-            if (base == null && it == phone[0]) List(MAX_PAGES) { i -> if (i == 0) it else "" } else parse(it)
+            if (known == null && it == phone[0]) List(MAX_PAGES) { i -> if (i == 0) it else "" } else parse(it)
         }
-        val inBase = parse(base.orEmpty())
+        val inBase = parse(known.orEmpty())
         val pages = List(MAX_PAGES) { i ->
             val merged = if (inFile == null) phone[i] else merge(inBase[i], inFile[i], phone[i])
-            old[i]?.let { merge("", it, merged) } ?: merged
+            old[i]?.takeIf { writing == null }?.let { merge("", it, merged) } ?: merged
         }
         // Add headings for newly added pages, but don't restore one deleted outside while it's being edited.
         fun lacks(content: String, page: Int) =

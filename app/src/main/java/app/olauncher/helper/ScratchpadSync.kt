@@ -11,19 +11,44 @@ object ScratchpadSync {
     private const val NAME = "scratchpad.md"
     private const val OLD_NAME = "scratchpad.txt"
 
-    /** Merges outside edits into the note pages and the pages into the file. Any failure changes nothing more. */
-    fun sync(context: Context, prefs: Prefs) {
+    private var lastSync: List<Any>? = null
+
+    /**
+     * Merges outside edits into the note pages and the pages into the file. Any failure changes nothing more.
+     * [ifChanged] is for polling: skip reading the file if neither it nor the pages moved since the last sync.
+     */
+    fun sync(context: Context, prefs: Prefs, ifChanged: Boolean = false) {
         runCatching {
             if (prefs.syncFolderUri.isEmpty()) return
             val tree = prefs.syncFolderUri.toUri()
             val resolver = context.contentResolver
             val parent = getTreeDocumentId(tree)
             val files = mutableMapOf<String, Uri>()
+            var modified = 0L
+            var size = 0L
+            fun state() = listOf(
+                prefs.syncFolderUri, modified, size, prefs.scratchpadPages,
+                List(PageSync.MAX_PAGES, prefs::getScratchpadPage)
+            )
             // A failed listing must abort: it would otherwise look like a missing file.
             resolver.query(
                 buildChildDocumentsUriUsingTree(tree, parent),
-                arrayOf(Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME), null, null, null
-            )!!.use { while (it.moveToNext()) files[it.getString(1).lowercase()] = buildDocumentUriUsingTree(tree, it.getString(0)) }
+                arrayOf(
+                    Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME,
+                    Document.COLUMN_LAST_MODIFIED, Document.COLUMN_SIZE
+                ), null, null, null
+            )!!.use {
+                while (it.moveToNext()) {
+                    val name = it.getString(1).lowercase()
+                    files[name] = buildDocumentUriUsingTree(tree, it.getString(0))
+                    if (name == NAME) {
+                        modified = it.getLong(2)
+                        size = it.getLong(3)
+                    }
+                }
+            }
+            // ponytail: a same-size edit within the storage's time step waits for the next resume or pause
+            if (ifChanged && modified > 0 && state() == lastSync) return
             fun read(uri: Uri) = resolver.openInputStream(uri)!!.use { it.readBytes() }
 
             // Lower-case keys: storage ignores case, so a re-cased "Scratchpad.md" is still the note.
@@ -55,6 +80,7 @@ object ScratchpadSync {
                 file?.let { deleteDocument(resolver, it) }
                 prefs.clearLegacySync(page)
             }
+            lastSync = state()
         }
     }
 }

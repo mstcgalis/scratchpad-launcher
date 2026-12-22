@@ -94,6 +94,18 @@ class PageSyncTest {
         assertEquals(p("one", "two\nfrom file"), r.pages)
     }
 
+    // Killed after the file was written but before the sync was confirmed, then edited again.
+    @Test fun unconfirmedWriteIsTheBase() {
+        val r = resolve("old", "new", p("newer"), 1, writing = "new")
+        assertEquals(p("newer"), r.pages)
+        assertEquals("newer", r.write)
+    }
+
+    @Test fun retriedMigrationDoesNotBringOldLinesBack() {
+        val r = PageSync.resolve(null, "one".toByteArray(), "one\n# Page 2\nx", p("one", "edited"), 2, mapOf(1 to "orig"))!!
+        assertEquals(p("one", "edited"), r.pages)
+    }
+
     @Test fun markerAlreadyInNoteIsNotSplitOnFirstSync() {
         val note = "a\n# Page 2\nb"
         val r = resolve(null, note, p(note), 1)
