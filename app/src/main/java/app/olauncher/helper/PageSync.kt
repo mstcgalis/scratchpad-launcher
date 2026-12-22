@@ -1,0 +1,86 @@
+package app.olauncher.helper
+
+/** Format and merge of the single synced file: page 1, then `# Page N` before each further page. Pure. */
+object PageSync {
+    const val MAX_PAGES = 5
+
+    // Forgiving about case and trailing blanks: a slip while editing must not fold two pages into one.
+    private fun headingRegex(prefix: String) = Regex("$prefix# Page ([2-5])[ \\t]*", RegexOption.IGNORE_CASE)
+    private val marker = headingRegex("")
+    private val markerLike = headingRegex("""\\*""")
+    private val escaped = headingRegex("""\\+""")
+
+    /** [write] is null when the file needs no change; [base] is the file's content once synced. */
+    class Resolved(val pages: List<String>, val write: String?, val base: String)
+
+    /** Every configured page gets a heading; a page beyond [configured] only if it has text. */
+    fun join(pages: List<String>, configured: Int): String = buildString {
+        pages.forEachIndexed { i, page ->
+            if (i > 0) {
+                if (i >= configured && page.isEmpty()) return@forEachIndexed
+                append("\n# Page ${i + 1}\n")
+            }
+            // A page's own line that looks like a heading gets one backslash, so it stays text.
+            append(page.split("\n").joinToString("\n") { if (markerLike.matches(it)) "\\$it" else it })
+        }
+    }
+
+    fun parse(file: String): List<String> {
+        val lines = List(MAX_PAGES) { mutableListOf<String>() }
+        var page = 0
+        for (line in file.split("\n")) {
+            val heading = marker.matchEntire(line)
+            if (heading != null) page = heading.groupValues[1].toInt() - 1
+            else lines[page].add(if (escaped.matches(line)) line.drop(1) else line)
+        }
+        return lines.map { it.joinToString("\n") }
+    }
+
+    /** Three-way merge of one page. Both changed: the phone's text stays, the file's new lines are appended. */
+    fun merge(base: String, file: String, phone: String): String {
+        if (file == phone || file == base) return phone
+        if (phone == base) return file
+        val known = (base.split("\n") + phone.split("\n")).toSet()
+        val added = file.split("\n").filter { it.isNotBlank() && it !in known }.joinToString("\n")
+        return when {
+            added.isEmpty() -> phone
+            phone.isEmpty() || phone.endsWith("\n") -> phone + added
+            else -> "$phone\n$added"
+        }
+    }
+
+    /**
+     * Null = unreadable file, change nothing. [file] null means missing. [writing] is a write that was
+     * never confirmed. [old] maps page index to the text of a leftover per-page file.
+     */
+    fun resolve(
+        base: String?, file: ByteArray?, writing: String?, phone: List<String>,
+        configured: Int, old: Map<Int, String> = emptyMap(),
+    ): Resolved? {
+        // A strict prefix of what we were writing is our own cut-off write, not an edit.
+        val torn = writing != null && file != null && writing.encodeToByteArray().let { full ->
+            file.size < full.size && file.indices.all { file[it] == full[it] }
+        }
+        val text = when {
+            torn -> base.orEmpty()
+            file == null -> null
+            else -> file.decodeToString().takeIf { it.encodeToByteArray().contentEquals(file) } ?: return null
+        }
+        val inFile = text?.let {
+            // First sync and the file is just page 1: a heading-like line was typed there, don't split it.
+            if (base == null && it == phone[0]) List(MAX_PAGES) { i -> if (i == 0) it else "" } else parse(it)
+        }
+        val inBase = parse(base.orEmpty())
+        val pages = List(MAX_PAGES) { i ->
+            val merged = if (inFile == null) phone[i] else merge(inBase[i], inFile[i], phone[i])
+            old[i]?.let { merge("", it, merged) } ?: merged
+        }
+        // Add a heading that was never there, but don't restore one deleted outside while it's being edited.
+        fun lacks(content: String, page: Int) =
+            content.split("\n").none { marker.matchEntire(it)?.groupValues?.get(1) == "$page" }
+        val write = if (torn || text == null || pages != parse(text) ||
+            (2..configured).any { lacks(text, it) && lacks(base.orEmpty(), it) }
+        ) join(pages, configured) else null
+        return Resolved(pages, write, write ?: text!!)
+    }
+}
