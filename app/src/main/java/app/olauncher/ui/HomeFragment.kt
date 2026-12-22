@@ -643,6 +643,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         scratchpadDebouncer.cancel()
         prefs.setScratchpadPage(notePage, binding.scratchpad.text.toString())
         ScratchpadSync.sync(requireContext(), prefs)
+        updatePageDots()
         val synced = prefs.getScratchpadPage(notePage)
         if (synced != binding.scratchpad.text.toString()) binding.scratchpad.setText(synced)
     }

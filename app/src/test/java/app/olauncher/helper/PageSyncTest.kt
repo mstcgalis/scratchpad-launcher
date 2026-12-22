@@ -7,8 +7,8 @@ import org.junit.Test
 
 class PageSyncTest {
     private fun p(vararg s: String) = List(PageSync.MAX_PAGES) { s.getOrElse(it) { "" } }
-    private fun resolve(base: String?, file: String?, phone: List<String>, n: Int = 2, writing: String? = null) =
-        PageSync.resolve(base, file?.toByteArray(), writing, phone, n)!!
+    private fun resolve(base: String?, file: String?, phone: List<String>, n: Int = 2, writing: String? = null, seen: Int = 1) =
+        PageSync.resolve(base, file?.toByteArray(), writing, phone, n, seen = seen)!!
 
     @Test fun onePageIsUnchanged() = assertEquals("a\n\n", PageSync.join(p("a\n\n"), 1))
 
@@ -51,7 +51,23 @@ class PageSyncTest {
     @Test fun rewritesOnlyWhenNeeded() {
         assertNull(resolve("a\n# Page 2\n", "a\n# Page 2\n", p("a")).write)
         assertEquals("a\n# Page 2\n", resolve("a", "a", p("a")).write)      // count raised
-        assertNull(resolve("a\n# Page 2\n", "a", p("a")).write)             // Mac removed the heading: leave it
+        assertNull(resolve("a\n# Page 2\n", "a", p("a"), seen = 2).write)   // Mac removed the heading: leave it
+    }
+
+    @Test fun deletedHeadingStaysDeleted() {
+        val first = resolve("a\n# Page 2\nb", "a\nb", p("a", "b"), seen = 2)
+        assertNull(first.write)
+        assertNull(resolve(first.base, "a\nb", first.pages, seen = 2).write)
+    }
+
+    @Test fun repeatedLineAddedOutsideSurvives() = assertEquals(
+        "Mon\n- gym!\nTue\n- gym",
+        PageSync.merge("Mon\n- gym\nTue", "Mon\n- gym\nTue\n- gym", "Mon\n- gym!\nTue"),
+    )
+
+    @Test fun textArrivingOnAHiddenPageRevealsIt() {
+        assertEquals(3, PageSync.shownPages(p("a"), p("a", "", "new"), 1))
+        assertEquals(1, PageSync.shownPages(p("a", "kept"), p("a", "kept"), 1)) // lowered by hand: stays hidden
     }
 
     @Test fun missingFileIsRecreatedNotObeyed() {

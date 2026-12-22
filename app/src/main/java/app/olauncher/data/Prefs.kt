@@ -151,6 +151,11 @@ class Prefs(context: Context) {
         get() = scratchpadPrefs.getString("SYNC_WRITING", null)
         set(value) = scratchpadPrefs.edit { putString("SYNC_WRITING", value) }
 
+    /** Note page count at the last successful sync. */
+    var syncPages: Int
+        get() = scratchpadPrefs.getInt("SYNC_PAGES", 1)
+        set(value) = scratchpadPrefs.edit { putInt("SYNC_PAGES", value) }
+
     /** All pages and the pending write reach disk together, before the file is touched. */
     fun commitPages(pages: List<String>, writing: String?) = scratchpadPrefs.edit(commit = true) {
         pages.forEachIndexed { page, text -> putString(if (page == 0) SCRATCHPAD_TEXT else "SCRATCHPAD_TEXT_$page", text) }
@@ -161,7 +166,7 @@ class Prefs(context: Context) {
     fun hasLegacySync(page: Int) = scratchpadPrefs.contains("${SYNC_LAST_MODIFIED}_$page")
     fun clearLegacySync(page: Int) = scratchpadPrefs.edit { remove("${SYNC_LAST_MODIFIED}_$page") }
 
-    fun resetSync() = scratchpadPrefs.edit { remove("SYNC_BASE"); remove("SYNC_WRITING") }
+    fun resetSync() = scratchpadPrefs.edit { remove("SYNC_BASE"); remove("SYNC_WRITING"); remove("SYNC_PAGES") }
 
     var scratchpadText: String
         get() = scratchpadPrefs.getString(SCRATCHPAD_TEXT, "").toString()

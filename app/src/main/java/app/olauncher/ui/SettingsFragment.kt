@@ -136,7 +136,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         val backup = text?.let { runCatching { Backup.decode(it) } }
         if (text == null || backup?.isFailure == true) return@registerForActivityResult context.showToast(getString(R.string.restore_failed))
         val full = backup?.getOrNull()
-        AlertDialog.Builder(context)
+        restoreDialog = AlertDialog.Builder(context)
             .setMessage(if (full != null) R.string.restore_full_confirmation else R.string.restore_confirmation)
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.restore_scratchpad) { _, _ ->
@@ -153,6 +153,9 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             }
             .show()
     }
+
+    // Dismissed with the view: left open over the home screen, its restore would be overwritten by the old note.
+    private var restoreDialog: AlertDialog? = null
 
     /** Raises the page count so no page with text stays hidden. */
     private fun showAllPages() {
@@ -739,6 +742,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     override fun onDestroyView() {
+        restoreDialog?.dismiss()
         super.onDestroyView()
         _binding = null
     }

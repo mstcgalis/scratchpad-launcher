@@ -40,8 +40,15 @@ object PageSync {
     fun merge(base: String, file: String, phone: String): String {
         if (file == phone || file == base) return phone
         if (phone == base) return file
-        val known = (base.split("\n") + phone.split("\n")).toSet()
-        val added = file.split("\n").filter { it.isNotBlank() && it !in known }.joinToString("\n")
+        // Counted, not a set: a second "- gym" added outside is new even though one is already there.
+        fun counts(text: String) = text.split("\n").groupingBy { it }.eachCount()
+        val known = counts(base).toMutableMap()
+        counts(phone).forEach { (line, n) -> known[line] = maxOf(n, known[line] ?: 0) }
+        val added = file.split("\n").filter { line ->
+            val left = known[line] ?: 0
+            if (left > 0) known[line] = left - 1
+            left == 0 && line.isNotBlank()
+        }.joinToString("\n")
         return when {
             added.isEmpty() -> phone
             phone.isEmpty() || phone.endsWith("\n") -> phone + added
@@ -49,13 +56,19 @@ object PageSync {
         }
     }
 
+    fun shownPages(before: List<String>, after: List<String>, configured: Int): Int {
+        val arrived = (configured until MAX_PAGES).lastOrNull { after[it] != before[it] && after[it].isNotBlank() }
+        return arrived?.plus(1) ?: configured
+    }
+
     /**
      * Null = unreadable file, change nothing. [file] null means missing. [writing] is a write that was
-     * never confirmed. [old] maps page index to the text of a leftover per-page file.
+     * never confirmed. [old] maps page index to the text of a leftover per-page file. [seen] is the page count
+     * at the last sync: only headings beyond it are new, a missing one below it was deleted on purpose.
      */
     fun resolve(
         base: String?, file: ByteArray?, writing: String?, phone: List<String>,
-        configured: Int, old: Map<Int, String> = emptyMap(),
+        configured: Int, old: Map<Int, String> = emptyMap(), seen: Int = 1,
     ): Resolved? {
         // A strict prefix of what we were writing is our own cut-off write, not an edit.
         val torn = writing != null && file != null && writing.encodeToByteArray().let { full ->
@@ -75,11 +88,11 @@ object PageSync {
             val merged = if (inFile == null) phone[i] else merge(inBase[i], inFile[i], phone[i])
             old[i]?.let { merge("", it, merged) } ?: merged
         }
-        // Add a heading that was never there, but don't restore one deleted outside while it's being edited.
+        // Add headings for newly added pages, but don't restore one deleted outside while it's being edited.
         fun lacks(content: String, page: Int) =
             content.split("\n").none { marker.matchEntire(it)?.groupValues?.get(1) == "$page" }
         val write = if (torn || text == null || pages != parse(text) ||
-            (2..configured).any { lacks(text, it) && lacks(base.orEmpty(), it) }
+            (seen + 1..configured).any { lacks(text, it) }
         ) join(pages, configured) else null
         return Resolved(pages, write, write ?: text!!)
     }
