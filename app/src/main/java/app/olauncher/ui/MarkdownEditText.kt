@@ -106,9 +106,13 @@ class MarkdownEditText @JvmOverloads constructor(
     // A slow tap can outlast the long-press timeout before UP arrives; never treat it as a long-press.
     override fun performLongClick(): Boolean = downOnTapTarget || super.performLongClick()
 
+    // Line lookups clamp: without this, a tap in the empty space below the note hits the box or link on its last line.
+    private fun onText(event: MotionEvent) = (event.y - totalPaddingTop + scrollY).toInt() in 0 until (layout?.height ?: 0)
+
     // By drawn position, not text offset: the hidden zero-width "- " before the box would swallow taps on its left half.
     // Half a box of slack on each side for fingers.
     private fun checkboxAt(event: MotionEvent): CheckboxSpan? {
+        if (!onText(event)) return null
         val editable = text ?: return null
         val currentLayout = layout ?: return null
         val x = event.x - totalPaddingLeft + scrollX
@@ -122,7 +126,7 @@ class MarkdownEditText @JvmOverloads constructor(
     }
 
     private fun linkAt(event: MotionEvent): LinkSpan? {
-        if (isFocused) return null
+        if (isFocused || !onText(event)) return null
         val editable = text ?: return null
         val offset = layout?.let { offsetForTouch(it, event.x, event.y) } ?: return null
         return editable.getSpans(offset, offset, LinkSpan::class.java)
