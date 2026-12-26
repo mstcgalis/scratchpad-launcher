@@ -1,0 +1,3 @@
+- Up to 9 note pages and 9 home app pages (was 5)
+- Fixed: the note no longer stops taking text when you switch keyboards
+- Fixed: tapping the empty space below a note no longer ticks a checkbox or opens a link on its last line
