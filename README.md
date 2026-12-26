@@ -43,7 +43,7 @@ It's for anyone who keeps a shopping list, a phone number, or today's three task
 - **Tappable** — web links, emails, `+421…` phone numbers, and `intent://` links that launch an app straight from the note.
 - **Sized by hand** — pinch to zoom the text, or pick font, size, line spacing and accent colour in Settings.
 - **Optional toolbar** — formatting buttons above the keyboard, off by default.
-- **Pages** — up to 5 notes (Settings → Scratchpad) and paged home apps (Settings → Home screen).
+- **Pages** — up to 9 notes (Settings → Scratchpad) and 9 pages of home apps (Settings → Home screen).
 
 ### The apps
 
@@ -83,7 +83,7 @@ Single Gradle module, built with [`just`](https://github.com/casey/just): `just 
 
 ## Backup and restore
 
-- **One-off file**: **Settings → Back up** saves everything to a file of your choosing (default `scratchpad-launcher-backup.json`): every note page, home apps and their renames, hidden apps, drawer renames and all settings. **Restore** loads such a file (up to 1 MB) after asking you to confirm, replacing all of it. A plain text file replaces just the first page, unless it has `# Page 2` … `# Page 5` headings (a copy of `scratchpad.md`), which restore every page. The sync folder is not included, since its permission is tied to the device.
+- **One-off file**: **Settings → Back up** saves everything to a file of your choosing (default `scratchpad-launcher-backup.json`): every note page, home apps and their renames, hidden apps, drawer renames and all settings. **Restore** loads such a file (up to 1 MB) after asking you to confirm, replacing all of it. A plain text file replaces just the first page, unless it has `# Page 2` … `# Page 9` headings (a copy of `scratchpad.md`), which restore every page. The sync folder is not included, since its permission is tied to the device.
 - **Continuous**: **Settings → Sync folder** keeps every note page in one `scratchpad.md` in a folder, updated when you leave the launcher, and picks up edits made from outside (Syncthing, Obsidian, etc.) within a few seconds. Page 1 comes first; each further page starts with a `# Page 2`, `# Page 3`, … line, which you can also use to type on that page from a computer. Deleting or renaming such a line moves its text into the page above. Changes are merged page by page: if both sides changed the same page, the phone's text stays and the new lines from the file are added below it. Clearing a page clears it on both sides. Long-press to stop syncing.
 
 ## License

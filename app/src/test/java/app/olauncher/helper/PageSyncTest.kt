@@ -21,7 +21,7 @@ class PageSyncTest {
         assertEquals("a\n# Page 2\n", PageSync.join(p("a"), 2))
         assertEquals("a\n# Page 3\nc", PageSync.join(p("a", "", "c"), 1)) // hidden page with text
         assertEquals(p("a", "b\nd", "c"), PageSync.parse("a\n# Page 2\nb\n# Page 3\nc\n# Page 2\nd"))
-        assertEquals(p("a\n# Page 6"), PageSync.parse("a\n# Page 6"))
+        assertEquals(p("a\n# Page 10"), PageSync.parse("a\n# Page 10"))
         assertEquals(p("a\r\n# Page 2\r\nb"), PageSync.parse("a\r\n# Page 2\r\nb"))
         assertEquals(p("\uFEFF# Page 2\nb"), PageSync.parse("\uFEFF# Page 2\nb"))
     }
@@ -128,5 +128,20 @@ class PageSyncTest {
                 if (phone[i] == old[i]) assertEquals(mac[i], r.pages[i]) else assertTrue(r.pages[i].startsWith(phone[i]))
             assertNull(resolve(r.base, r.base, r.pages, 5).write)
         }
+    }
+
+    /** Files and notes from versions with 5 pages, where "# Page 6" was ordinary text on page 5. */
+    @Test fun raisedLimitKeepsOldText() {
+        val phone = p("a", "b", "c", "d", "e\n# Page 6\nstill five")
+        val file = "a\n# Page 2\nb\n# Page 3\nc\n# Page 4\nd\n# Page 5\ne\n# Page 6\nstill five"
+        val r = resolve(file, file, phone, 5, seen = 5)
+        assertEquals(phone, r.pages)
+        assertEquals(phone, PageSync.parse(r.write!!))
+        assertEquals(5, PageSync.shownPages(phone, r.pages, 5))
+    }
+
+    @Test fun lastPageRoundTrips() {
+        val pages = List(PageSync.MAX_PAGES) { "page ${it + 1}" }
+        assertEquals(pages, PageSync.parse(PageSync.join(pages, PageSync.MAX_PAGES)))
     }
 }

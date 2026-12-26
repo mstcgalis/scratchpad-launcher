@@ -289,8 +289,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             }
             R.id.dateTimeTop -> { prefs.dateTimeTop = !prefs.dateTimeTop; populateLayoutSettings() }
             R.id.drawerCategories -> { prefs.drawerCategories = !prefs.drawerCategories; populateLayoutSettings() }
-            R.id.notePagesValue -> pick(R.string.note_pages, (1..5).map { "$it" to it }, prefs.scratchpadPages) { prefs.scratchpadPages = it; populateLayoutSettings() }
-            R.id.homePagesValue -> pick(R.string.home_pages, (1..5).map { "$it" to it }, prefs.homePages) { prefs.homePages = it; populateLayoutSettings() }
+            R.id.notePagesValue -> pick(R.string.note_pages, (1..PageSync.MAX_PAGES).map { "$it" to it }, prefs.scratchpadPages) { prefs.scratchpadPages = it; populateLayoutSettings() }
+            R.id.homePagesValue -> pick(R.string.home_pages, (1..PageSync.MAX_PAGES).map { "$it" to it }, prefs.homePages) { prefs.homePages = it; populateLayoutSettings() }
 
             R.id.swipeLeftApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_LEFT_APP)
             R.id.swipeRightApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_RIGHT_APP)

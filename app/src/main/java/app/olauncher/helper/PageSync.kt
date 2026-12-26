@@ -2,10 +2,10 @@ package app.olauncher.helper
 
 /** Format and merge of the single synced file: page 1, then `# Page N` before each further page. Pure. */
 object PageSync {
-    const val MAX_PAGES = 5
+    const val MAX_PAGES = 9
 
     // Forgiving about case and trailing blanks: a slip while editing must not fold two pages into one.
-    private fun headingRegex(prefix: String) = Regex("$prefix# Page ([2-5])[ \\t]*", RegexOption.IGNORE_CASE)
+    private fun headingRegex(prefix: String) = Regex("$prefix# Page ([2-$MAX_PAGES])[ \\t]*", RegexOption.IGNORE_CASE)
     private val marker = headingRegex("")
     private val markerLike = headingRegex("""\\*""")
     private val escaped = headingRegex("""\\+""")
