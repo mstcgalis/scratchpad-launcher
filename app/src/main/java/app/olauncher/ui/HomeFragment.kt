@@ -14,6 +14,7 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.text.Editable
 import android.view.GestureDetector
 import android.view.Gravity
@@ -472,6 +473,21 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             // makes the keyboard bounce back up. So leave editing only once the keyboard animation has ended.
             var keyboardAnimating = false
             var keyboardWasVisible = false
+            // Switching to another keyboard app also hides the old keyboard; the note must stay focused or the
+            // new one has nothing to type into. If no keyboard follows, stop editing after all.
+            var shownKeyboard: String? = null
+            fun currentKeyboard(): String? =
+                Settings.Secure.getString(pad.context.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+            fun onKeyboardHidden() {
+                val keyboard = currentKeyboard()
+                if (keyboard == shownKeyboard) return leaveEditing()
+                shownKeyboard = keyboard
+                pad.postDelayed({
+                    if (pad.isAttachedToWindow &&
+                        ViewCompat.getRootWindowInsets(pad)?.isVisible(WindowInsetsCompat.Type.ime()) != true
+                    ) leaveEditing()
+                }, 2000)
+            }
             ViewCompat.setWindowInsetsAnimationCallback(pad, object : WindowInsetsAnimationCompat.Callback(DISPATCH_MODE_STOP) {
                 override fun onPrepare(animation: WindowInsetsAnimationCompat) {
                     if (animation.typeMask and WindowInsetsCompat.Type.ime() != 0) keyboardAnimating = true
@@ -480,7 +496,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 override fun onEnd(animation: WindowInsetsAnimationCompat) {
                     if (animation.typeMask and WindowInsetsCompat.Type.ime() == 0) return
                     keyboardAnimating = false
-                    if (ViewCompat.getRootWindowInsets(pad)?.isVisible(WindowInsetsCompat.Type.ime()) != true) leaveEditing()
+                    if (ViewCompat.getRootWindowInsets(pad)?.isVisible(WindowInsetsCompat.Type.ime()) != true) onKeyboardHidden()
                 }
             })
             val basePaddingBottom = pad.paddingBottom
@@ -497,7 +513,8 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                     if (visible) pad.post { pad.bringPointIntoView(pad.selectionEnd.coerceAtLeast(0)) }
                 }
                 // Keyboard hidden without an animation
-                if (keyboardWasVisible && !visible && !keyboardAnimating) leaveEditing()
+                if (keyboardWasVisible && !visible && !keyboardAnimating) onKeyboardHidden()
+                if (visible && !keyboardWasVisible) shownKeyboard = currentKeyboard()
                 keyboardWasVisible = visible
                 insets
             }
