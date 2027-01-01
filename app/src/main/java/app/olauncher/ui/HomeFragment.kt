@@ -3,6 +3,7 @@ package app.olauncher.ui
 import android.app.admin.DevicePolicyManager
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetManager
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherActivityInfo
@@ -11,11 +12,13 @@ import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.BatteryManager
 import android.graphics.Color
+import android.graphics.Point
 import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.text.Editable
+import android.view.DragEvent
 import android.view.GestureDetector
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -90,6 +93,9 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
+
+/** Marks a drag as a home app being moved, and from which slot. */
+class HomeSlotDrag(val slot: Int)
 
 class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListener {
 
@@ -358,10 +364,46 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         val context = requireContext()
         binding.mainLayout.setOnTouchListener(getSwipeGestureListener(context))
         binding.widgetFrame.onSwipeDown = ::swipeDownAction
-        slots.forEach { it.setOnTouchListener(getViewSwipeTouchListener(context, it)) }
+        slots.forEach {
+            it.setOnTouchListener(getViewSwipeTouchListener(context, it))
+            it.setOnDragListener(::onSlotDrag)
+        }
         // Sideways swipes on the clock and date always open the swipe apps, even with home pages.
         listOf(binding.clock, binding.date, binding.tvScreenTime)
             .forEach { it.setOnTouchListener(getViewSwipeTouchListener(context, it, pages = false)) }
+    }
+
+    private fun slotOf(view: View) = view.tag?.toString()?.toIntOrNull() ?: 0
+
+    /** Recent apps (slots 5-8) have no fixed place to move from or to. */
+    private fun isPinnedSlot(view: View) = view in slots && !(recentsOn && slotOf(view) > 4)
+
+    private fun startSlotDrag(view: View, x: Int, y: Int) {
+        val shadow = object : View.DragShadowBuilder(view) {
+            // Slots are as wide as their column: keep the label under the finger instead of centring the slot on it.
+            override fun onProvideShadowMetrics(size: Point, touch: Point) {
+                super.onProvideShadowMetrics(size, touch)
+                touch.set(x.coerceIn(0, size.x), y.coerceIn(0, size.y))
+            }
+        }
+        view.startDragAndDrop(ClipData.newPlainText("", ""), shadow, HomeSlotDrag(slotOf(view)), 0)
+    }
+
+    /** Dropping a home app on another slot swaps the two. */
+    private fun onSlotDrag(target: View, event: DragEvent): Boolean {
+        val from = (event.localState as? HomeSlotDrag)?.slot ?: return false
+        if (!isPinnedSlot(target)) return false
+        val rest = if (slotOf(target) == from) 0.3f else 1f
+        when (event.action) {
+            DragEvent.ACTION_DRAG_STARTED, DragEvent.ACTION_DRAG_EXITED -> target.alpha = rest
+            DragEvent.ACTION_DRAG_ENTERED -> target.alpha = minOf(rest, 0.5f)
+            DragEvent.ACTION_DRAG_ENDED -> target.alpha = 1f
+            DragEvent.ACTION_DROP -> if (slotOf(target) != from) {
+                prefs.swapHomeApps(location(from), location(slotOf(target)))
+                populateHomeScreen(false)
+            }
+        }
+        return true
     }
 
     private fun initClickListeners() {
@@ -1172,6 +1214,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 super.onLongClick(view)
                 textOnLongClick(view)
             }
+
+            override fun canDrag(view: View) = isPinnedSlot(view) && (view as TextView).text.isNotEmpty()
+
+            override fun onDrag(view: View, x: Int, y: Int) = startSlotDrag(view, x, y)
 
             override fun onClick(view: View) {
                 super.onClick(view)

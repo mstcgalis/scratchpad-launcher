@@ -7,6 +7,7 @@ import android.graphics.Rect
 import android.net.Uri
 import android.os.SystemClock
 import android.util.AttributeSet
+import android.view.DragEvent
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.VelocityTracker
@@ -170,6 +171,9 @@ class MarkdownEditText @JvmOverloads constructor(
         stopGlide()
         super.onFocusChanged(focused, direction, previouslyFocusedRect)
     }
+
+    // A home app dragged over the note would focus it and be dropped in as text.
+    override fun onDragEvent(event: DragEvent): Boolean = event.localState !is HomeSlotDrag && super.onDragEvent(event)
 
     private fun cancelTouch(event: MotionEvent) {
         val cancel = MotionEvent.obtain(event).apply { action = MotionEvent.ACTION_CANCEL }

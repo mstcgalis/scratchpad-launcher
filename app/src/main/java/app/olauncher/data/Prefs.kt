@@ -538,6 +538,15 @@ class Prefs(context: Context) {
         putString("SHORTCUT_ID_$location", shortcutId.orEmpty())
     }
 
+    /** One edit, so a crash can't leave an app in both places or neither. */
+    fun swapHomeApps(a: Int, b: Int) = prefs.edit {
+        for ((to, from) in listOf(a to b, b to a)) {
+            for (key in listOf("APP_NAME_", "APP_PACKAGE_", "APP_USER_", "APP_ACTIVITY_CLASS_NAME_", "SHORTCUT_ID_"))
+                putString("$key$to", prefs.getString("$key$from", ""))
+            putBoolean("IS_SHORTCUT_$to", getIsShortcut(from))
+        }
+    }
+
     fun clearHomeApp(location: Int) = prefs.edit { putString("APP_NAME_$location", ""); putString("APP_PACKAGE_$location", "") }
 
     fun updateAppActivityClassName(packageName: String, activityClassName: String) {

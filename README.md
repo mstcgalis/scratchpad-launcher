@@ -60,7 +60,7 @@ This is a fork of [Olauncher](https://github.com/tanujnotes/Olauncher), a minima
 ### The apps
 
 - **Type to launch** — swipe up, type a few letters, the app opens as soon as one match is left.
-- **Small, fixed list** — names, not icons. Rename, hide, align, set columns and spacing.
+- **Small, fixed list** — names, not icons. Rename, hide, align, set columns and spacing. Hold an app, then drag it to swap places with another.
 - **Pages** — up to 9 pages of home apps, set in Settings → Home screen.
 - **Gestures** — double tap to lock, swipe left or right to open two apps, swipe down for notifications or search.
 - **Multi-profile** — works with dual apps, work profile and private space.
