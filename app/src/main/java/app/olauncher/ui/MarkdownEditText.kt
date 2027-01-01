@@ -3,19 +3,25 @@ package app.olauncher.ui
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.graphics.Rect
 import android.net.Uri
+import android.os.SystemClock
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
+import android.view.VelocityTracker
 import android.view.ViewConfiguration
+import android.widget.OverScroller
 import androidx.appcompat.widget.AppCompatEditText
 import app.olauncher.helper.CheckboxSpan
 import app.olauncher.helper.LinkSpan
+import kotlin.math.abs
 
 /**
  * Scratchpad [AppCompatEditText] that additionally detects taps landing on a rendered
  * [CheckboxSpan] glyph and toggles the underlying `[ ]`/`[x]` markdown text in place.
  * While not editing, a tap on a [LinkSpan] opens the link instead of focusing.
+ * While not editing, a flick keeps the note gliding; the next touch stops it.
  * Any other touch falls through to normal cursor placement/selection.
  */
 class MarkdownEditText @JvmOverloads constructor(
@@ -35,6 +41,15 @@ class MarkdownEditText @JvmOverloads constructor(
     private var downX = 0f
     private var downY = 0f
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+    private val minFling = ViewConfiguration.get(context).scaledMinimumFlingVelocity
+    private val maxFling = ViewConfiguration.get(context).scaledMaximumFlingVelocity.toFloat()
+    private var velocity: VelocityTracker? = null
+    /** Nullable: the super constructor already calls [onTextChanged], before this is set. */
+    private val glide: OverScroller? = OverScroller(context)
+    private var lastGlide = 0L
+    /** The current touch came during or right after a glide: still reading, so not a home gesture at the note's end. */
+    var touchedAfterGlide = false
+        private set
     private val scaleDetector = ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
         override fun onScaleBegin(detector: ScaleGestureDetector): Boolean { pinch = 1f; return true }
         override fun onScale(detector: ScaleGestureDetector): Boolean {
@@ -46,6 +61,9 @@ class MarkdownEditText @JvmOverloads constructor(
     })
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        val wasGliding = event.actionMasked == MotionEvent.ACTION_DOWN && stopGlide()
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) touchedAfterGlide = event.eventTime - lastGlide < 500
+        if (!isFocused) trackGlide(event)
         if (onPinch != null) {
             scaleDetector.onTouchEvent(event)
             if (event.actionMasked == MotionEvent.ACTION_DOWN) pinching = false
@@ -61,6 +79,13 @@ class MarkdownEditText @JvmOverloads constructor(
             dragged = false
             downX = event.x
             downY = event.y
+            if (wasGliding) {
+                // This touch only stops the glide (and may drag on from there): it must not focus or open anything.
+                super.onTouchEvent(event)
+                dragged = true
+                cancelTouch(event)
+                return true
+            }
         }
         if (event.actionMasked == MotionEvent.ACTION_MOVE && !isFocused && !dragged &&
             Math.hypot((event.x - downX).toDouble(), (event.y - downY).toDouble()) > touchSlop
@@ -95,6 +120,55 @@ class MarkdownEditText @JvmOverloads constructor(
             return handled
         }
         return super.onTouchEvent(event)
+    }
+
+    /** An EditText only scrolls while the finger moves; carry a flick on after it lifts. */
+    private fun trackGlide(event: MotionEvent) {
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+            velocity?.recycle()
+            velocity = VelocityTracker.obtain()
+        }
+        val tracker = velocity ?: return
+        tracker.addMovement(event)
+        if (event.actionMasked != MotionEvent.ACTION_UP && event.actionMasked != MotionEvent.ACTION_CANCEL) return
+        if (event.actionMasked == MotionEvent.ACTION_UP && dragged && !pinching) {
+            tracker.computeCurrentVelocity(1000, maxFling)
+            val speed = -tracker.yVelocity
+            if (abs(speed) > minFling && abs(speed) > abs(tracker.xVelocity)) {
+                val maxScroll = (layout?.height ?: 0) - (height - totalPaddingTop - totalPaddingBottom)
+                glide?.fling(0, scrollY, 0, speed.toInt(), 0, 0, 0, maxScroll.coerceAtLeast(0))
+                postInvalidateOnAnimation()
+            }
+        }
+        tracker.recycle()
+        velocity = null
+    }
+
+    /** True if the note was still gliding. */
+    private fun stopGlide(): Boolean {
+        val gliding = glide?.isFinished == false
+        glide?.forceFinished(true)
+        return gliding
+    }
+
+    override fun computeScroll() {
+        super.computeScroll()
+        if (glide?.computeScrollOffset() == true) {
+            scrollTo(scrollX, glide.currY)
+            lastGlide = SystemClock.uptimeMillis()
+            postInvalidateOnAnimation()
+        }
+    }
+
+    // Another page, a sync or the start of editing places the scroll itself.
+    override fun onTextChanged(text: CharSequence?, start: Int, lengthBefore: Int, lengthAfter: Int) {
+        super.onTextChanged(text, start, lengthBefore, lengthAfter)
+        stopGlide()
+    }
+
+    override fun onFocusChanged(focused: Boolean, direction: Int, previouslyFocusedRect: Rect?) {
+        stopGlide()
+        super.onFocusChanged(focused, direction, previouslyFocusedRect)
     }
 
     private fun cancelTouch(event: MotionEvent) {

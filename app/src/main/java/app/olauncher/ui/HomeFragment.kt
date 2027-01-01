@@ -459,7 +459,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                     val dy = e2.y - (e1?.y ?: e2.y)
                     flung = true
                     // A swipe that scrolled the note (e.g. reached the end mid-swipe) was reading, not a home gesture.
-                    val scrolled = pad.scrollY != scrollOnDown
+                    val scrolled = pad.scrollY != scrollOnDown || pad.touchedAfterGlide
                     when {
                         abs(dx) > abs(dy) && abs(dx) > SWIPE_MIN_PX -> if (dx < 0) noteSwipe(left = true) else noteSwipe(left = false)
                         dy < -SWIPE_MIN_PX && !scrolled && !pad.canScrollVertically(1) -> showAppList(Constants.FLAG_LAUNCH_APP)
