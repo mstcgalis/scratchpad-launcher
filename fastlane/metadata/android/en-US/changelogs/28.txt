@@ -1,0 +1,3 @@
+- Tap the page dots above the note to add, move or delete note pages, without opening Settings
+- The dots now always show, even with one page
+- The dots and the note sit below the status bar and camera cutout
