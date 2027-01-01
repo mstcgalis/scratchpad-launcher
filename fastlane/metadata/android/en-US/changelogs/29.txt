@@ -1,0 +1,5 @@
+- Notes keep gliding after a flick, with a scrollbar that fades out. Touch the note to stop it
+- Quick flicks to the end of a note no longer open the app drawer
+- Fixed: a touch interrupted by the system could still count as a long-press
+
+Scrolling and long-press fixes based on Archetype444's jotterknocker fork. Thank you!
