@@ -569,11 +569,20 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                     pad.updatePadding(top = (dotsTop + 40.dpToPx()).coerceAtLeast(56.dpToPx()))
                 }
                 val visible = insets.isVisible(WindowInsetsCompat.Type.ime())
-                // The window doesn't resize, so a keyboard taller than the bottom half covers the note's last
-                // lines. Pad the note above the keyboard (and toolbar) so the cursor line scrolls into view.
-                val keyboardTop = pad.rootView.height - insets.getInsets(WindowInsetsCompat.Type.ime()).bottom -
-                    (if (visible && prefs.formatToolbar) binding.formatToolbar.height else 0)
-                val padBottom = IntArray(2).also { pad.getLocationInWindow(it) }[1] + pad.height
+                // While typing, the note takes over the bottom half (beside it on landscape tablets, so not there).
+                val extended = visible && pad.isFocused && binding.homeColumns.orientation == LinearLayout.VERTICAL
+                binding.homeControls.isVisible = !extended
+                // The window doesn't resize, so the keyboard covers the note's last lines. Pad the note above
+                // the keyboard (and toolbar) so the cursor line scrolls into view.
+                val toolbarHeight = if (visible && prefs.formatToolbar) binding.formatToolbar.run {
+                    // Not laid out yet the first time
+                    if (height == 0) measure(View.MeasureSpec.makeMeasureSpec(pad.width, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED)
+                    maxOf(height, measuredHeight)
+                } else 0
+                val keyboardTop = pad.rootView.height - insets.getInsets(WindowInsetsCompat.Type.ime()).bottom - toolbarHeight
+                // Extended, the note reaches the bottom of the screen once laid out
+                val noteBox = if (extended) binding.homeColumns else pad
+                val padBottom = IntArray(2).also { noteBox.getLocationInWindow(it) }[1] + noteBox.height
                 val covered = if (visible) (padBottom - keyboardTop).coerceAtLeast(0) else 0
                 if (pad.paddingBottom != basePaddingBottom + covered) {
                     pad.updatePadding(bottom = basePaddingBottom + covered)

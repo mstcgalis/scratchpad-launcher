@@ -49,7 +49,7 @@ This is a fork of [Olauncher](https://github.com/tanujnotes/Olauncher), a minima
 
 ### The note
 
-- **Always open** — unlock and start typing. Saved as you type, survives reboots.
+- **Always open** — unlock and start typing. The note grows to fill the screen while you write. Saved as you type, survives reboots.
 - **Markdown that hides itself** — the marks stay hidden until you tap to edit. [What you can write](#markdown).
 - **Tickable to-dos** — write `- [ ]`, tap to tick it.
 - **Tappable** — web links, emails, phone numbers (`+421…`), and links that launch an app.
