@@ -166,6 +166,10 @@
     <string name="wallpaper_dim">Dämpa bakgrundsbilden</string>
     <string name="emoji_categories">Emojikategorier i applistan</string>
     <string name="note_pages">Anteckningssidor</string>
+    <string name="add_page">Lägg till sida</string>
+    <string name="move_page_left">Flytta sidan åt vänster</string>
+    <string name="move_page_right">Flytta sidan åt höger</string>
+    <string name="delete_page">Radera sida</string>
     <string name="home_pages">Sidor med startappar</string>
     <string name="sink">Sänk</string>
     <string name="raise">Höj</string>

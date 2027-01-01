@@ -167,6 +167,10 @@
     <string name="wallpaper_dim">Przyciemnij tapetę</string>
     <string name="emoji_categories">Kategorie emoji w liście aplikacji</string>
     <string name="note_pages">Strony notatek</string>
+    <string name="add_page">Dodaj stronę</string>
+    <string name="move_page_left">Przesuń stronę w lewo</string>
+    <string name="move_page_right">Przesuń stronę w prawo</string>
+    <string name="delete_page">Usuń stronę</string>
     <string name="home_pages">Strony aplikacji ekranu głównego</string>
     <string name="sink">W dół</string>
     <string name="raise">W górę</string>

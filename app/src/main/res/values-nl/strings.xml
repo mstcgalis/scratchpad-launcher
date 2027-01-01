@@ -168,6 +168,10 @@
     <string name="wallpaper_dim">Achtergrond dimmen</string>
     <string name="emoji_categories">Emoji-categorieën in de app-lijst</string>
     <string name="note_pages">Notitiepagina\'s</string>
+    <string name="add_page">Pagina toevoegen</string>
+    <string name="move_page_left">Pagina naar links verplaatsen</string>
+    <string name="move_page_right">Pagina naar rechts verplaatsen</string>
+    <string name="delete_page">Pagina verwijderen</string>
     <string name="home_pages">Pagina\'s met start-apps</string>
     <string name="sink">Omlaag</string>
     <string name="raise">Omhoog</string>

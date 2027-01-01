@@ -149,6 +149,10 @@
     <string name="wallpaper_dim">Dim wallpaper</string>
     <string name="emoji_categories">Emoji categories in drawer</string>
     <string name="note_pages">Note pages</string>
+    <string name="add_page">Add page</string>
+    <string name="move_page_left">Move page left</string>
+    <string name="move_page_right">Move page right</string>
+    <string name="delete_page">Delete page</string>
     <string name="home_pages">Home app pages</string>
     <string name="sink">Sink</string>
     <string name="raise">Raise</string>

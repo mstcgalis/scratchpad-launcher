@@ -177,6 +177,10 @@
     <string name="wallpaper_dim">หรี่วอลเปเปอร์</string>
     <string name="emoji_categories">หมวดหมู่อีโมจิในรายการแอป</string>
     <string name="note_pages">จำนวนหน้าบันทึก</string>
+    <string name="add_page">เพิ่มหน้า</string>
+    <string name="move_page_left">ย้ายหน้าไปทางซ้าย</string>
+    <string name="move_page_right">ย้ายหน้าไปทางขวา</string>
+    <string name="delete_page">ลบหน้า</string>
     <string name="home_pages">จำนวนหน้าแอปหน้าจอหลัก</string>
     <string name="sink">เลื่อนลง</string>
     <string name="raise">เลื่อนขึ้น</string>

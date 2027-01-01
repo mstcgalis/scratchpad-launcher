@@ -65,6 +65,18 @@ class PageSyncTest {
         PageSync.merge("Mon\n- gym\nTue", "Mon\n- gym\nTue\n- gym", "Mon\n- gym!\nTue"),
     )
 
+    @Test fun removingAPageClosesTheGapAndLeavesHiddenPagesAlone() {
+        assertEquals(p("a", "c", "", "hidden"), PageSync.remove(p("a", "b", "c", "hidden"), 1, 3))
+        assertEquals(p("a", "b"), PageSync.remove(p("a", "b", "c"), 2, 3))
+        assertEquals(PageSync.MAX_PAGES, PageSync.remove(List(PageSync.MAX_PAGES) { "$it" }, 0, PageSync.MAX_PAGES).size)
+    }
+
+    @Test fun reorderedAndRemovedPagesRenumberTheFile() {
+        val file = "a\n# Page 2\nb\n# Page 3\nc"
+        assertEquals("b\n# Page 2\na\n# Page 3\nc", resolve(file, file, p("b", "a", "c"), n = 3, seen = 3).write)
+        assertEquals("a\n# Page 2\nc", resolve(file, file, p("a", "c"), n = 2, seen = 3).write)
+    }
+
     @Test fun textArrivingOnAHiddenPageRevealsIt() {
         assertEquals(3, PageSync.shownPages(p("a"), p("a", "", "new"), 1))
         assertEquals(1, PageSync.shownPages(p("a", "kept"), p("a", "kept"), 1)) // lowered by hand: stays hidden

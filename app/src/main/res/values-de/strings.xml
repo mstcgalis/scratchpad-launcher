@@ -168,6 +168,10 @@
     <string name="wallpaper_dim">Hintergrund abdunkeln</string>
     <string name="emoji_categories">Emoji-Kategorien in der App-Liste</string>
     <string name="note_pages">Notizseiten</string>
+    <string name="add_page">Seite hinzufügen</string>
+    <string name="move_page_left">Seite nach links verschieben</string>
+    <string name="move_page_right">Seite nach rechts verschieben</string>
+    <string name="delete_page">Seite löschen</string>
     <string name="home_pages">Seiten der Start-Apps</string>
     <string name="sink">Nach unten</string>
     <string name="raise">Nach oben</string>

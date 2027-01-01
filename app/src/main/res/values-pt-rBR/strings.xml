@@ -168,6 +168,10 @@
     <string name="wallpaper_dim">Escurecer o plano de fundo</string>
     <string name="emoji_categories">Categorias de emoji na gaveta de apps</string>
     <string name="note_pages">Páginas de notas</string>
+    <string name="add_page">Adicionar página</string>
+    <string name="move_page_left">Mover página para a esquerda</string>
+    <string name="move_page_right">Mover página para a direita</string>
+    <string name="delete_page">Excluir página</string>
     <string name="home_pages">Páginas de apps da tela inicial</string>
     <string name="sink">Descer</string>
     <string name="raise">Subir</string>

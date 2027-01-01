@@ -169,6 +169,10 @@
     <string name="wallpaper_dim">Háttérkép tompítása</string>
     <string name="emoji_categories">Emoji kategóriák az alkalmazáslistában</string>
     <string name="note_pages">Jegyzetoldalak</string>
+    <string name="add_page">Oldal hozzáadása</string>
+    <string name="move_page_left">Oldal mozgatása balra</string>
+    <string name="move_page_right">Oldal mozgatása jobbra</string>
+    <string name="delete_page">Oldal törlése</string>
     <string name="home_pages">Kezdőképernyő-alkalmazások oldalai</string>
     <string name="sink">Le</string>
     <string name="raise">Fel</string>

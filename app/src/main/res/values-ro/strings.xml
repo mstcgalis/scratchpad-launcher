@@ -177,6 +177,10 @@
     <string name="wallpaper_dim">Estompează imaginea de fundal</string>
     <string name="emoji_categories">Categorii emoji în lista de aplicații</string>
     <string name="note_pages">Pagini de notițe</string>
+    <string name="add_page">Adaugă pagină</string>
+    <string name="move_page_left">Mută pagina la stânga</string>
+    <string name="move_page_right">Mută pagina la dreapta</string>
+    <string name="delete_page">Șterge pagina</string>
     <string name="home_pages">Pagini cu aplicații de pe ecranul de pornire</string>
     <string name="sink">Coboară</string>
     <string name="raise">Ridică</string>

@@ -168,6 +168,10 @@
     <string name="wallpaper_dim">Затемнити шпалери</string>
     <string name="emoji_categories">Категорії емодзі у списку додатків</string>
     <string name="note_pages">Сторінки нотаток</string>
+    <string name="add_page">Додати сторінку</string>
+    <string name="move_page_left">Перемістити сторінку ліворуч</string>
+    <string name="move_page_right">Перемістити сторінку праворуч</string>
+    <string name="delete_page">Видалити сторінку</string>
     <string name="home_pages">Сторінки додатків головного екрана</string>
     <string name="sink">Донизу</string>
     <string name="raise">Догори</string>

@@ -168,6 +168,10 @@
     <string name="wallpaper_dim">壁紙を暗くする</string>
     <string name="emoji_categories">アプリ一覧の絵文字カテゴリ</string>
     <string name="note_pages">メモのページ数</string>
+    <string name="add_page">ページを追加</string>
+    <string name="move_page_left">ページを左へ移動</string>
+    <string name="move_page_right">ページを右へ移動</string>
+    <string name="delete_page">ページを削除</string>
     <string name="home_pages">ホームのアプリのページ数</string>
     <string name="sink">下へ</string>
     <string name="raise">上へ</string>

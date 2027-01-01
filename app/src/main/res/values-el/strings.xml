@@ -177,6 +177,10 @@
     <string name="wallpaper_dim">Σκίαση ταπετσαρίας</string>
     <string name="emoji_categories">Κατηγορίες emoji στη λίστα εφαρμογών</string>
     <string name="note_pages">Σελίδες σημειώσεων</string>
+    <string name="add_page">Προσθήκη σελίδας</string>
+    <string name="move_page_left">Μετακίνηση σελίδας αριστερά</string>
+    <string name="move_page_right">Μετακίνηση σελίδας δεξιά</string>
+    <string name="delete_page">Διαγραφή σελίδας</string>
     <string name="home_pages">Σελίδες εφαρμογών αρχικής οθόνης</string>
     <string name="sink">Κάτω</string>
     <string name="raise">Πάνω</string>

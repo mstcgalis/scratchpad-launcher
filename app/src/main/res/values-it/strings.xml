@@ -168,6 +168,10 @@
     <string name="wallpaper_dim">Scurisci lo sfondo</string>
     <string name="emoji_categories">Categorie emoji nell\'elenco app</string>
     <string name="note_pages">Pagine di note</string>
+    <string name="add_page">Aggiungi pagina</string>
+    <string name="move_page_left">Sposta pagina a sinistra</string>
+    <string name="move_page_right">Sposta pagina a destra</string>
+    <string name="delete_page">Elimina pagina</string>
     <string name="home_pages">Pagine di app della Home</string>
     <string name="sink">Sposta giù</string>
     <string name="raise">Sposta su</string>

@@ -168,6 +168,10 @@
     <string name="wallpaper_dim">Затемнить обои</string>
     <string name="emoji_categories">Категории эмодзи в списке приложений</string>
     <string name="note_pages">Страницы заметок</string>
+    <string name="add_page">Добавить страницу</string>
+    <string name="move_page_left">Переместить страницу влево</string>
+    <string name="move_page_right">Переместить страницу вправо</string>
+    <string name="delete_page">Удалить страницу</string>
     <string name="home_pages">Страницы приложений главного экрана</string>
     <string name="sink">Вниз</string>
     <string name="raise">Вверх</string>

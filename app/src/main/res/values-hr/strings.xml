@@ -166,6 +166,10 @@
     <string name="wallpaper_dim">Zatamni pozadinu</string>
     <string name="emoji_categories">Emoji kategorije u popisu aplikacija</string>
     <string name="note_pages">Stranice bilježaka</string>
+    <string name="add_page">Dodaj stranicu</string>
+    <string name="move_page_left">Pomakni stranicu ulijevo</string>
+    <string name="move_page_right">Pomakni stranicu udesno</string>
+    <string name="delete_page">Izbriši stranicu</string>
     <string name="home_pages">Stranice početnih aplikacija</string>
     <string name="sink">Spusti</string>
     <string name="raise">Podigni</string>

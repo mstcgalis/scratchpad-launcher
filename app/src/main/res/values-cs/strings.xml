@@ -177,6 +177,10 @@
     <string name="wallpaper_dim">Ztlumit tapetu</string>
     <string name="emoji_categories">Kategorie emoji v seznamu aplikací</string>
     <string name="note_pages">Stránky poznámek</string>
+    <string name="add_page">Přidat stránku</string>
+    <string name="move_page_left">Posunout stránku doleva</string>
+    <string name="move_page_right">Posunout stránku doprava</string>
+    <string name="delete_page">Smazat stránku</string>
     <string name="home_pages">Stránky aplikací na ploše</string>
     <string name="sink">Dolů</string>
     <string name="raise">Nahoru</string>

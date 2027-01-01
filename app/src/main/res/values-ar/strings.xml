@@ -165,6 +165,10 @@
     <string name="wallpaper_dim">تعتيم الخلفية</string>
     <string name="emoji_categories">فئات الرموز التعبيرية في قائمة التطبيقات</string>
     <string name="note_pages">صفحات الملاحظات</string>
+    <string name="add_page">إضافة صفحة</string>
+    <string name="move_page_left">نقل الصفحة إلى اليسار</string>
+    <string name="move_page_right">نقل الصفحة إلى اليمين</string>
+    <string name="delete_page">حذف الصفحة</string>
     <string name="home_pages">صفحات تطبيقات الشاشة الرئيسية</string>
     <string name="sink">إنزال</string>
     <string name="raise">رفع</string>

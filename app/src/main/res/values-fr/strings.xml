@@ -167,6 +167,10 @@
     <string name="wallpaper_dim">Assombrir le fond d\'écran</string>
     <string name="emoji_categories">Catégories emoji dans la liste d\'applis</string>
     <string name="note_pages">Pages de notes</string>
+    <string name="add_page">Ajouter une page</string>
+    <string name="move_page_left">Déplacer la page à gauche</string>
+    <string name="move_page_right">Déplacer la page à droite</string>
+    <string name="delete_page">Supprimer la page</string>
     <string name="home_pages">Pages d\'applis d\'accueil</string>
     <string name="sink">Descendre</string>
     <string name="raise">Remonter</string>

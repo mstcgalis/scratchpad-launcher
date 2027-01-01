@@ -163,6 +163,10 @@
     <string name="wallpaper_dim">עמעום הטפט</string>
     <string name="emoji_categories">קטגוריות אימוג\'י ברשימת האפליקציות</string>
     <string name="note_pages">דפי הערות</string>
+    <string name="add_page">הוספת דף</string>
+    <string name="move_page_left">הזזת הדף שמאלה</string>
+    <string name="move_page_right">הזזת הדף ימינה</string>
+    <string name="delete_page">מחיקת הדף</string>
     <string name="home_pages">דפי אפליקציות מסך הבית</string>
     <string name="sink">הורדה</string>
     <string name="raise">העלאה</string>

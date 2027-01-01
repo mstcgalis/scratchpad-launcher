@@ -30,7 +30,9 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.graphics.ColorUtils
 import androidx.core.os.bundleOf
 import androidx.core.view.ViewCompat
@@ -38,6 +40,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.WindowInsetsAnimationCompat
 import androidx.core.view.children
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.core.view.setPadding
 import androidx.core.view.doOnLayout
@@ -61,6 +64,7 @@ import app.olauncher.helper.applyAppLabelStyle
 import app.olauncher.helper.MarkdownAction
 import app.olauncher.helper.MarkdownFormatter
 import app.olauncher.helper.hideKeyboard
+import app.olauncher.helper.PageSync
 import app.olauncher.helper.ScratchpadSync
 import app.olauncher.helper.Debouncer
 import app.olauncher.helper.MarkdownStyler
@@ -174,6 +178,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         (binding.homeAppsLayout.layoutParams as FrameLayout.LayoutParams).gravity = Gravity.BOTTOM
     }
 
+    /** Clock and date sit above the note (portrait only). */
+    private val dateTimeAbove
+        get() = prefs.dateTimeTop && resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
+
     /** Layout settings: space under the apps, one app column, clock above the note (portrait only). */
     private fun applyHomeLayout() {
         binding.homeAppsLayout.updatePadding(bottom = prefs.homeBottomMargin.dpToPx())
@@ -184,13 +192,15 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         val columns = if (recentsOn) 2 else prefs.homeColumns
         extraSlots = emptyList() // a recreated view must not keep the old binding's slots
         if (columns != 2) arrangeColumns(columns)
-        if (prefs.dateTimeTop && resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE) {
+        if (dateTimeAbove) {
             val dateTime = binding.dateTimeLayout
             binding.homeAppsLayout.removeView(dateTime)
             dateTime.updatePadding(left = 24.dpToPx(), top = 48.dpToPx(), right = 24.dpToPx())
             binding.homeColumns.addView(dateTime, 0, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
             binding.date.updatePadding(bottom = 0)
             (binding.notePageDots.layoutParams as ViewGroup.MarginLayoutParams).topMargin = 0
+            binding.notePageDots.updatePadding(top = 0, bottom = 8.dpToPx())
+            binding.scratchpad.updatePadding(top = 20.dpToPx())
         }
     }
 
@@ -386,6 +396,14 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         notePage = prefs.scratchpadPage
         binding.scratchpad.setText(prefs.getScratchpadPage(notePage))
         updatePageDots()
+        binding.notePageDots.setOnClickListener { showNotePageMenu() }
+        binding.notePageDots.setOnTouchListener(object : ViewSwipeTouchListener(requireContext(), binding.notePageDots) {
+            override fun onClick(view: View) { view.performClick() }
+            override fun onSwipeLeft() = noteSwipe(left = true)
+            override fun onSwipeRight() = noteSwipe(left = false)
+            override fun onSwipeUp() = showAppList(Constants.FLAG_LAUNCH_APP)
+            override fun onSwipeDown() = swipeDownAction()
+        })
         binding.scratchpad.text?.let { styleScratchpadMarkdown(it) }
         var typedNewline = -1
         binding.scratchpad.addTextChangedListener(
@@ -501,6 +519,13 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             })
             val basePaddingBottom = pad.paddingBottom
             ViewCompat.setOnApplyWindowInsetsListener(pad) { _, insets ->
+                if (!dateTimeAbove) {
+                    // The status bar takes taps and the camera hides what is under it: keep the page dots below both.
+                    val top = insets.getInsets(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout()).top
+                    val dotsTop = (top - 16.dpToPx()).coerceAtLeast(8.dpToPx())
+                    binding.notePageDots.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = dotsTop }
+                    pad.updatePadding(top = (dotsTop + 40.dpToPx()).coerceAtLeast(56.dpToPx()))
+                }
                 val visible = insets.isVisible(WindowInsetsCompat.Type.ime())
                 // The window doesn't resize, so a keyboard taller than the bottom half covers the note's last
                 // lines. Pad the note above the keyboard (and toolbar) so the cursor line scrolls into view.
@@ -665,6 +690,59 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
     private fun showNotePage(page: Int) {
         syncNote()
+        openNotePage(page)
+    }
+
+    /** Synced before, so outside edits land on the page they were written on, and after, to renumber the file. */
+    private fun changeNotePages(count: Int, open: Int, pages: List<String>.() -> List<String>) {
+        prefs.commitPages(List(PageSync.MAX_PAGES, prefs::getScratchpadPage).pages(), prefs.syncWriting)
+        prefs.scratchpadPages = count
+        openNotePage(open)
+        syncNote()
+    }
+
+    /** Tap on the note's page dots: add, move or delete pages without going to settings. */
+    private fun showNotePageMenu() {
+        val menu = PopupMenu(requireContext(), binding.notePageDots, Gravity.CENTER_HORIZONTAL)
+        fun item(title: Int, enabled: Boolean, action: () -> Unit) {
+            menu.menu.add(title).setEnabled(enabled).setOnMenuItemClickListener {
+                syncNote() // may reveal a page, so the actions read the count after it
+                action()
+                true
+            }
+        }
+        fun move(by: Int) {
+            val from = notePage
+            changeNotePages(prefs.scratchpadPages, from + by) { toMutableList().apply { java.util.Collections.swap(this, from, from + by) } }
+        }
+        val count = prefs.scratchpadPages
+        item(R.string.add_page, count < PageSync.MAX_PAGES) {
+            val pages = (prefs.scratchpadPages + 1).coerceAtMost(PageSync.MAX_PAGES)
+            changeNotePages(pages, pages - 1) { this }
+        }
+        item(R.string.move_page_left, notePage > 0) { move(-1) }
+        item(R.string.move_page_right, notePage < count - 1) { move(1) }
+        item(R.string.delete_page, count > 1) {
+            val firstLine = binding.scratchpad.text.toString().lineSequence().firstOrNull(String::isNotBlank)
+            if (firstLine == null) deleteNotePage()
+            else AlertDialog.Builder(requireContext())
+                .setTitle(R.string.delete_page)
+                .setMessage(firstLine.take(80))
+                .setPositiveButton(R.string.delete_page) { _, _ -> if (_binding != null) deleteNotePage() }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+        menu.show()
+    }
+
+    private fun deleteNotePage() {
+        syncNote()
+        val page = notePage
+        val count = prefs.scratchpadPages
+        changeNotePages(count - 1, page.coerceAtMost(count - 2)) { PageSync.remove(this, page, count) }
+    }
+
+    private fun openNotePage(page: Int) {
         notePage = page
         prefs.scratchpadPage = page
         binding.scratchpad.setText(prefs.getScratchpadPage(page))
@@ -674,11 +752,6 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
     private fun updatePageDots() {
         fun dots(count: Int, current: Int) = (0 until count).joinToString(" ") { if (it == current) "●" else "○" }
-        binding.notePageDots.isVisible = prefs.scratchpadPages > 1
-        // Room for the page dots only when they show; otherwise the note starts right under the date.
-        // Set here, not in applyHomeLayout, because a page can arrive from outside while the screen is open.
-        if (prefs.dateTimeTop && resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE)
-            binding.scratchpad.updatePadding(top = (if (prefs.scratchpadPages > 1) 20 else 4).dpToPx())
         binding.notePageDots.text = dots(prefs.scratchpadPages, notePage)
         binding.homePageDots.isVisible = prefs.homePages > 1
         binding.homePageDots.text = dots(prefs.homePages, prefs.homePage)

@@ -53,7 +53,7 @@ This is a fork of [Olauncher](https://github.com/tanujnotes/Olauncher), a minima
 - **Markdown that hides itself** — the marks stay hidden until you tap to edit. [What you can write](#markdown).
 - **Tickable to-dos** — write `- [ ]`, tap to tick it.
 - **Tappable** — web links, emails, phone numbers (`+421…`), and links that launch an app.
-- **Pages** — up to 9 notes, set in Settings → Scratchpad. Swipe sideways to flip between them.
+- **Pages** — up to 9 notes. Swipe sideways to flip between them, tap the dots to add, move or delete one.
 - **Sized by hand** — pinch to zoom, or pick font, size, line spacing and accent colour.
 - **Optional toolbar** — formatting buttons above the keyboard, off by default.
 

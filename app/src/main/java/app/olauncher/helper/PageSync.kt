@@ -56,6 +56,13 @@ object PageSync {
         }
     }
 
+    /** Drops [page] and closes the gap. Pages from [configured] on are hidden and keep their place. */
+    fun remove(pages: List<String>, page: Int, configured: Int): List<String> =
+        pages.toMutableList().apply {
+            removeAt(page)
+            add(configured - 1, "")
+        }
+
     fun shownPages(before: List<String>, after: List<String>, configured: Int): Int {
         val arrived = (configured until MAX_PAGES).lastOrNull { after[it] != before[it] && after[it].isNotBlank() }
         return arrived?.plus(1) ?: configured

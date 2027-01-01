@@ -176,6 +176,10 @@
     <string name="wallpaper_dim">Himmennä taustakuva</string>
     <string name="emoji_categories">Emoji-luokat sovelluslistassa</string>
     <string name="note_pages">Muistiinpanosivut</string>
+    <string name="add_page">Lisää sivu</string>
+    <string name="move_page_left">Siirrä sivu vasemmalle</string>
+    <string name="move_page_right">Siirrä sivu oikealle</string>
+    <string name="delete_page">Poista sivu</string>
     <string name="home_pages">Aloitusnäytön sovellussivut</string>
     <string name="sink">Alas</string>
     <string name="raise">Ylös</string>

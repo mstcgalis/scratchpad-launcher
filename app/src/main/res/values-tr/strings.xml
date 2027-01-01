@@ -168,6 +168,10 @@
     <string name="wallpaper_dim">Duvar kağıdını karart</string>
     <string name="emoji_categories">Uygulama listesinde emoji kategorileri</string>
     <string name="note_pages">Not sayfaları</string>
+    <string name="add_page">Sayfa ekle</string>
+    <string name="move_page_left">Sayfayı sola taşı</string>
+    <string name="move_page_right">Sayfayı sağa taşı</string>
+    <string name="delete_page">Sayfayı sil</string>
     <string name="home_pages">Ana ekran uygulama sayfaları</string>
     <string name="sink">Aşağı al</string>
     <string name="raise">Yukarı al</string>

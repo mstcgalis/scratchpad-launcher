@@ -177,6 +177,10 @@
     <string name="wallpaper_dim">Làm tối hình nền</string>
     <string name="emoji_categories">Danh mục emoji trong danh sách ứng dụng</string>
     <string name="note_pages">Số trang ghi chú</string>
+    <string name="add_page">Thêm trang</string>
+    <string name="move_page_left">Chuyển trang sang trái</string>
+    <string name="move_page_right">Chuyển trang sang phải</string>
+    <string name="delete_page">Xóa trang</string>
     <string name="home_pages">Số trang ứng dụng màn hình chính</string>
     <string name="sink">Hạ xuống</string>
     <string name="raise">Đưa lên</string>

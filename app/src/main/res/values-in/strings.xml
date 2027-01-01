@@ -166,6 +166,10 @@
     <string name="wallpaper_dim">Redupkan wallpaper</string>
     <string name="emoji_categories">Kategori emoji di daftar aplikasi</string>
     <string name="note_pages">Halaman catatan</string>
+    <string name="add_page">Tambah halaman</string>
+    <string name="move_page_left">Pindahkan halaman ke kiri</string>
+    <string name="move_page_right">Pindahkan halaman ke kanan</string>
+    <string name="delete_page">Hapus halaman</string>
     <string name="home_pages">Halaman aplikasi layar utama</string>
     <string name="sink">Turunkan</string>
     <string name="raise">Naikkan</string>

@@ -176,6 +176,10 @@
     <string name="wallpaper_dim">Demp bakgrunnsbildet</string>
     <string name="emoji_categories">Emoji-kategorier i applisten</string>
     <string name="note_pages">Notatsider</string>
+    <string name="add_page">Legg til side</string>
+    <string name="move_page_left">Flytt side til venstre</string>
+    <string name="move_page_right">Flytt side til høyre</string>
+    <string name="delete_page">Slett side</string>
     <string name="home_pages">Sider med startapper</string>
     <string name="sink">Ned</string>
     <string name="raise">Opp</string>

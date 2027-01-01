@@ -49,18 +49,21 @@
             android:textColor="?attr/primaryColor"
             android:textColorHint="?attr/primaryColorTrans50" />
 
-        <!-- Note pages: swipe sideways on the note -->
+        <!-- Note pages: swipe sideways on the note, tap the dots to add, move or delete -->
         <TextView
             android:id="@+id/notePageDots"
             style="@style/TextSmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="8dp"
             android:alpha="0.6"
-            android:visibility="gone"
-            tools:text="● ○ ○"
-            tools:visibility="visible" />
+            android:contentDescription="@string/note_pages"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="12dp"
+            android:textDirection="ltr"
+            tools:text="● ○ ○" />
 
     </FrameLayout>
 

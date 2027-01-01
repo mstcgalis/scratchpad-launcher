@@ -177,6 +177,10 @@
     <string name="wallpaper_dim">वॉलपेपर धुंधला करें</string>
     <string name="emoji_categories">ऐप सूची में इमोजी श्रेणियां</string>
     <string name="note_pages">नोट पेज</string>
+    <string name="add_page">पेज जोड़ें</string>
+    <string name="move_page_left">पेज बाएँ ले जाएँ</string>
+    <string name="move_page_right">पेज दाएँ ले जाएँ</string>
+    <string name="delete_page">पेज मिटाएँ</string>
     <string name="home_pages">होम ऐप पेज</string>
     <string name="sink">नीचे करें</string>
     <string name="raise">ऊपर करें</string>
