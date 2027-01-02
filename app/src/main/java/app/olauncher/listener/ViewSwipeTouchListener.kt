@@ -82,7 +82,8 @@ internal open class ViewSwipeTouchListener(c: Context?, v: View) : OnTouchListen
             GlobalScope.launch {
                 delay(Constants.LONG_PRESS_DELAY_MS)
                 withContext(Dispatchers.Main) {
-                    if (isActive && longPressOn) {
+                    // Home can be gone by now: let go early, then swiped to the app drawer.
+                    if (isActive && longPressOn && view.isAttachedToWindow) {
                         held = false
                         onLongClick(view)
                     }
