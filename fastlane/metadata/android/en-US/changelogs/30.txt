@@ -1,0 +1,5 @@
+- Hold a home app and drag it to swap places with another
+- The note fills the screen while you type (Android 11 and newer)
+- Fixed: a crash when you held an app, let go and quickly swiped to the app drawer
+
+Drag to reorder is based on Xnogsis's scratchpad-launcherPlus fork. Thank you!
